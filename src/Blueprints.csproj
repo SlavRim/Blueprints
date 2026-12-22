@@ -1,0 +1,20 @@
+<Project Sdk="SlavRim.ModSdk">
+
+	<PropertyGroup>
+		<ModName>Blueprints</ModName>
+		<RootNamespace>Blueprints</RootNamespace>
+		<PackageId>Fluffy.Blueprints</PackageId>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+	</PropertyGroup>
+
+	<!-- Keep virtual members as they are, so the mod's protected overrides still match them. -->
+	<ItemGroup>
+		<Publicize Update="Assembly-CSharp" IncludeVirtualMembers="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Provided at runtime by the Harmony mod (brrainz.harmony), so it is not shipped. -->
+		<PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" PrivateAssets="all" />
+	</ItemGroup>
+
+</Project>
