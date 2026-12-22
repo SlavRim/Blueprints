@@ -18,6 +18,7 @@
 		<File Path="AGENTS.md" />
 		<File Path="global.json" />
 		<File Path="LocalPaths.props" />
+		<File Path="README.md" />
 		<File Path="versions.json" />
 	</Folder>
 	<Project Path="src/Blueprints.csproj" />

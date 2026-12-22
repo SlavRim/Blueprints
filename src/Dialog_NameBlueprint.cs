@@ -13,14 +13,14 @@ public class Dialog_NameBlueprint : Dialog_Rename {
         curName = renaming.name;
     }
 
-    protected override void SetName(string name) {
+    public override void SetName(string name) {
         renaming.name = name;
     }
 #endif
 
-    protected override int MaxNameLength => 24;
+    public override int MaxNameLength => 24;
 
-    protected override AcceptanceReport NameIsValid(string newName) {
+    public override AcceptanceReport NameIsValid(string newName) {
         // always ok if we didn't change anything
         if (newName == renaming.name) {
             return true;

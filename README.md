@@ -1,9 +1,8 @@
 # Blueprints
 
 RimWorld mod that lets you save areas of existing constructions as blueprints and place
-copies of them. Originally created by Fluffy: see the
-[original Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=708455313) and
-[source code](https://github.com/fluffy-mods/Blueprints). Built with the [SlavRim Mod SDK](https://github.com/SlavRim/ModSdk)
+copies of them.
+Built with the [SlavRim Mod SDK](https://github.com/SlavRim/ModSdk)
 from the [ExampleMod](https://github.com/SlavRim/ExampleMod) template. Requires Harmony.
 
 ## Description
@@ -32,6 +31,19 @@ Once you've created a blueprint, you can use the new button to place copies of t
 
 _NOTE: You can shift-click with a designator selected to use the planning mode. In this case, any walls in the blueprint will be used to create a plan for your future rooms. This might be useful for mining out the required space._
 
+**Rotate & flip blueprints**
+
+While placing a blueprint, rotate it with the normal rotate keys (Q/E by default), the on-screen arrows, or a middle-click. Press **E** (or the middle on-screen button) to flip it left-to-right, mirroring the layout the way you would flip a building plan. Buildings facing east or west turn to face the other way. Because flip shares E with vanilla's 'rotate right', flip wins while placing a blueprint; rotate right is still available with the on-screen button and middle-click. Both keys can be changed in the game's keybinding settings.
+
+**Select or remove a placed blueprint**
+
+Once a blueprint is placed, select any part of it (a build ghost or a frame) to get two extra buttons:
+
+- **Select whole blueprint** selects every remaining part of that placement, so you can act on it as a group.
+- **Remove whole blueprint** (hotkey **X**) cancels every remaining part of that placement, just like vanilla cancel; materials already delivered to frames are dropped.
+
+_NOTE: Only placements made with this version are remembered. Placements made in planning mode or god mode, or that left only one part behind, have nothing to track._
+
 **Rename, import & export blueprints**
 
 Once you've created a blueprint, you can right click the blueprint button to rename, remove or export the blueprint. Exported blueprints will be saved in the same location as RimWorlds save games and config files, in a directory called "Blueprints". If a blueprint has been exported, an option to remove and delete the exported blueprint will also appear.
@@ -42,16 +54,17 @@ _NOTE: While you can import/export blueprints between games, be careful with doi
 ### Credits
 
 **Blueprints** was created by **Fluffy** (Karel Kroeze). This version updates it to the
-SlavRim Mod SDK and builds it for RimWorld 1.3 to 1.7; all features are Fluffy's work.
+SlavRim Mod SDK and builds it for RimWorld 1.3 to 1.7. The original features are Fluffy's work; this
+version adds new functionality and prolongs support of the mod.
 
 - [Original mod on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=708455313)
-- [Original source code on GitHub](https://github.com/fluffy-mods/Blueprints)
+- [Source code on GitHub](https://github.com/SlavRim/Blueprints)
 - [BetterKeybinding](https://github.com/fluffy-mods/BetterKeybinding) by Fluffy, compiled into this mod for the copy key
 
 ## Think you found a bug?
 
 Please read [this guide](http://steamcommunity.com/sharedfiles/filedetails/?id=725234314) before creating a bug report,
-and then create a bug report [here](https://github.com/fluffy-mods/Blueprints/issues)
+and then create a bug report [here](https://github.com/SlavRim/Blueprints/issues)
 
 ## Older versions
 
@@ -59,7 +72,7 @@ All current and past versions of this mod can be downloaded from [GitHub](https:
 
 ## License
 
-All original code in this mod is licensed under the [MIT license](https://opensource.org/licenses/MIT). Do what you want, but give me credit.
+All original code in this mod is licensed under the [MIT license](https://opensource.org/licenses/MIT). Do what you want, but give Fluffy credit.
 All original content (e.g. text, imagery, sounds) in this mod is licensed under the [CC-BY-SA 4.0 license](http://creativecommons.org/licenses/by-sa/4.0/).
 
 Parts of the code in this mod, and some of the content may be licensed by their original authors. If this is the case, the original author & license will either be given in the source code, or be in a LICENSE file next to the content. Please do not decompile my mods, but use the original source code available on [GitHub](https://github.com/fluffy-mods/Blueprints/), so license information in the source code is preserved.

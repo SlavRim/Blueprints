@@ -8,7 +8,6 @@ namespace Blueprints;
 
 public class BlueprintController: WorldComponent {
     public const string BlueprintSaveExtension = ".xml";
-    private static string _blueprintSaveLocation;
 
     private List<Blueprint>  _blueprints = new();
     private List<Designator> _designators;
@@ -22,9 +21,9 @@ public class BlueprintController: WorldComponent {
 
     public static string BlueprintSaveLocation {
         get {
-            _blueprintSaveLocation ??= GetSaveLocation();
+            field ??= GetSaveLocation();
 
-            return _blueprintSaveLocation;
+            return field;
         }
     }
 
