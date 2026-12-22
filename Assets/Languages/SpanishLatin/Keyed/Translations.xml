@@ -18,4 +18,14 @@
 	<Fluffy.Blueprints.NothingAvailableInBlueprint>Ningun elemento en {0} puede ser construido con la tecnología actual.</Fluffy.Blueprints.NothingAvailableInBlueprint>
 	<Fluffy.Blueprints.XNotAvailableInBlueprint>Algunos de los elementos en {0} no pueden ser construidos con la tecnología actual: {1}</Fluffy.Blueprints.XNotAvailableInBlueprint>
 
+	<Fluffy.Blueprints.UnFlippable.HasInteractionCell>{0} no se puede rotar y tiene un punto de interacción. Voltearlo puede provocar una colocación no válida.</Fluffy.Blueprints.UnFlippable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.HasInteractionCell>{0} no se puede rotar y tiene un punto de interacción. Rotarlo puede provocar una colocación no válida.</Fluffy.Blueprints.UnRotatable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.NonSquare>{0} no se puede rotar y no es cuadrado. Rotar el plano provocará una colocación no válida de {0}.</Fluffy.Blueprints.UnRotatable.NonSquare>
+	<Fluffy.Blueprints.Plural>{0}s</Fluffy.Blueprints.Plural>
+	<Fluffy.Blueprints.Copy>Copiar</Fluffy.Blueprints.Copy>
+	<Fluffy.Blueprints.CreateFromSelection>Crear plano</Fluffy.Blueprints.CreateFromSelection>
+	<Fluffy.Blueprints.CopyHelp>Crear un plano temporal a partir de los objetos seleccionados.\n\nClick derecho: crear un plano permanente a partir de los edificios seleccionados.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
+	<Fluffy.Blueprints.CopyKey>Atajo de copia</Fluffy.Blueprints.CopyKey>
+
 </LanguageData>

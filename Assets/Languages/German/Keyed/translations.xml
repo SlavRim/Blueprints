@@ -15,4 +15,17 @@
 	<Fluffy.Blueprints.Create>Erzeuge</Fluffy.Blueprints.Create>
 	<Fluffy.Blueprints.CreateHelp>Links klicken um eine neue Blaupause zu erstellen.\nRechts klicken um eine Blaupause zu importieren.</Fluffy.Blueprints.CreateHelp>
 
+	<Fluffy.Blueprints.NoStoredBlueprints>Es gibt keine exportierten Blaupausen (oder sie sind bereits alle geladen).</Fluffy.Blueprints.NoStoredBlueprints>
+	<Fluffy.Blueprints.NothingAvailableInBlueprint>Keines der Objekte in {0} kann mit der aktuellen Technologie gebaut werden.</Fluffy.Blueprints.NothingAvailableInBlueprint>
+	<Fluffy.Blueprints.XNotAvailableInBlueprint>Einige Objekte in {0} können mit der aktuellen Technologie nicht gebaut werden: {1}</Fluffy.Blueprints.XNotAvailableInBlueprint>
+	<Fluffy.Blueprints.UnFlippable.HasInteractionCell>{0} kann nicht gedreht werden und hat einen Interaktionspunkt. Spiegeln kann zu einer ungültigen Platzierung führen.</Fluffy.Blueprints.UnFlippable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.HasInteractionCell>{0} kann nicht gedreht werden und hat einen Interaktionspunkt. Drehen kann zu einer ungültigen Platzierung führen.</Fluffy.Blueprints.UnRotatable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.NonSquare>{0} kann nicht gedreht werden und ist nicht quadratisch. Das Drehen der Blaupause führt zu einer ungültigen Platzierung von {0}.</Fluffy.Blueprints.UnRotatable.NonSquare>
+	<Fluffy.Blueprints.Plural>{0}</Fluffy.Blueprints.Plural>
+	<Fluffy.Blueprints.Copy>Kopieren</Fluffy.Blueprints.Copy>
+	<Fluffy.Blueprints.CreateFromSelection>Blaupause erstellen</Fluffy.Blueprints.CreateFromSelection>
+	<Fluffy.Blueprints.CopyHelp>Erstellt eine temporäre Blaupause aus den ausgewählten Objekten.\n\nRechtsklick: Erstellt eine dauerhafte Blaupause aus den ausgewählten Gebäuden.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
+	<Fluffy.Blueprints.CopyKey>Tastenbelegung zum Kopieren</Fluffy.Blueprints.CopyKey>
+
 </LanguageData>

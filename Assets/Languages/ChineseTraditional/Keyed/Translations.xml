@@ -18,4 +18,14 @@
   <Fluffy.Blueprints.NothingAvailableInBlueprint>在{0}中所有項目無法在當前科技下建造。</Fluffy.Blueprints.NothingAvailableInBlueprint>
   <Fluffy.Blueprints.XNotAvailableInBlueprint>在{0}中部分項目無法在當前科技下建造：{1}</Fluffy.Blueprints.XNotAvailableInBlueprint>
 
+  <Fluffy.Blueprints.UnFlippable.HasInteractionCell>{0}無法旋轉且有互動點。翻轉可能導致放置無效。</Fluffy.Blueprints.UnFlippable.HasInteractionCell>
+  <Fluffy.Blueprints.UnRotatable.HasInteractionCell>{0}無法旋轉且有互動點。旋轉可能導致放置無效。</Fluffy.Blueprints.UnRotatable.HasInteractionCell>
+  <Fluffy.Blueprints.UnRotatable.NonSquare>{0}無法旋轉且不是正方形。旋轉藍圖會導致{0}的放置無效。</Fluffy.Blueprints.UnRotatable.NonSquare>
+  <Fluffy.Blueprints.Plural>{0}</Fluffy.Blueprints.Plural>
+  <Fluffy.Blueprints.Copy>複製</Fluffy.Blueprints.Copy>
+  <Fluffy.Blueprints.CreateFromSelection>創建藍圖</Fluffy.Blueprints.CreateFromSelection>
+  <Fluffy.Blueprints.CopyHelp>從選取的物件創建臨時藍圖。\n\n右鍵：從目前選取的建築創建永久藍圖。</Fluffy.Blueprints.CopyHelp>
+  <Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
+  <Fluffy.Blueprints.CopyKey>複製快捷鍵</Fluffy.Blueprints.CopyKey>
+
 </LanguageData>

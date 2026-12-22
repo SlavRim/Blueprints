@@ -1,24 +1,20 @@
-using RimWorld;
-using Verse;
+namespace Blueprints;
 
-namespace Blueprints {
-    public static class Extensions {
-        public static bool IsValidBlueprintTerrain(this TerrainDef terrain) {
-            return terrain.designationCategory != null;
-        }
+public static class Extensions 
+{
+    public static bool IsValidBlueprintTerrain(this TerrainDef terrain) {
+        return terrain.designationCategory is not null;
+    }
 
-        public static bool IsValidBlueprintThing(this Thing thing) {
-            if (thing is RimWorld.Blueprint blueprint) {
-                return blueprint.def.entityDefToBuild.designationCategory != null &&
-                       thing.Faction == Faction.OfPlayer;
-            }
-
-            if (thing is Frame frame) {
-                return frame.def.entityDefToBuild.designationCategory != null &&
-                       thing.Faction == Faction.OfPlayer;
-            }
-
-            return thing.def.designationCategory != null && thing.Faction == Faction.OfPlayer;
-        }
+    public static bool IsValidBlueprintThing(this Thing thing)
+    {
+        return thing switch
+        {
+            RimWorld.Blueprint blueprint => blueprint.def.entityDefToBuild.designationCategory is not null &&
+                                            thing.Faction == Faction.OfPlayer,
+            Frame frame => frame.def.entityDefToBuild.designationCategory is not null &&
+                           thing.Faction == Faction.OfPlayer,
+            _ => thing.def.designationCategory is not null && thing.Faction == Faction.OfPlayer
+        };
     }
 }

@@ -18,4 +18,14 @@
 	<Fluffy.Blueprints.NothingAvailableInBlueprint>{0}은/는 현재 기술 수준으로 건설할 수 있는 항목이 없습니다.</Fluffy.Blueprints.NothingAvailableInBlueprint>
 	<Fluffy.Blueprints.XNotAvailableInBlueprint>{0}에 있는 항목 중 현재 기술 수준으로 만들 수 없는 항목: {1}</Fluffy.Blueprints.XNotAvailableInBlueprint>
 
+	<Fluffy.Blueprints.UnFlippable.HasInteractionCell>{0}은/는 회전할 수 없으며 상호작용 지점이 있습니다. 뒤집으면 잘못 배치될 수 있습니다.</Fluffy.Blueprints.UnFlippable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.HasInteractionCell>{0}은/는 회전할 수 없으며 상호작용 지점이 있습니다. 회전하면 잘못 배치될 수 있습니다.</Fluffy.Blueprints.UnRotatable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.NonSquare>{0}은/는 회전할 수 없으며 정사각형이 아닙니다. 청사진을 회전하면 {0}이/가 잘못 배치됩니다.</Fluffy.Blueprints.UnRotatable.NonSquare>
+	<Fluffy.Blueprints.Plural>{0}</Fluffy.Blueprints.Plural>
+	<Fluffy.Blueprints.Copy>복사</Fluffy.Blueprints.Copy>
+	<Fluffy.Blueprints.CreateFromSelection>청사진 만들기</Fluffy.Blueprints.CreateFromSelection>
+	<Fluffy.Blueprints.CopyHelp>선택한 물체로 임시 청사진을 만듭니다.\n\n오른쪽 클릭: 현재 선택한 건물로 영구 청사진을 만듭니다.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
+	<Fluffy.Blueprints.CopyKey>복사 단축키</Fluffy.Blueprints.CopyKey>
+
 </LanguageData>

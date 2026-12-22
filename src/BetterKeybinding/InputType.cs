@@ -2,12 +2,11 @@
 // instead of shipping the prebuilt BetterKeybinding.dll, so it builds against every game version.
 // InputType.cs
 // Copyright Karel Kroeze, -2020
-namespace BetterKeybinding
+namespace BetterKeybinding;
+
+public enum InputType
 {
-    public enum InputType
-    {
-        Key,
-        MouseButton,
-        ScrollWheel
-    }
+    Key,
+    MouseButton,
+    ScrollWheel
 }

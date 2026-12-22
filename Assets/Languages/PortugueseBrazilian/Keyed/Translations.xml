@@ -15,5 +15,17 @@
 	<Fluffy.Blueprints.Create>Criar</Fluffy.Blueprints.Create>
 	<Fluffy.Blueprints.CreateHelp>Clique esquerdo para criar um novo projeto.\nClique direito para importar um projeto.</Fluffy.Blueprints.CreateHelp>
 	<Fluffy.Blueprints.NoStoredBlueprints>Não existem projetos exportados (ou eles todos já foram carregados).</Fluffy.Blueprints.NoStoredBlueprints>
-	
+
+	<Fluffy.Blueprints.NothingAvailableInBlueprint>Nenhum dos itens em {0} pode ser construído com a tecnologia atual.</Fluffy.Blueprints.NothingAvailableInBlueprint>
+	<Fluffy.Blueprints.XNotAvailableInBlueprint>Alguns dos itens em {0} não podem ser construídos com a tecnologia atual: {1}</Fluffy.Blueprints.XNotAvailableInBlueprint>
+	<Fluffy.Blueprints.UnFlippable.HasInteractionCell>{0} não pode ser girado e tem um ponto de interação. Espelhá-lo pode levar a um posicionamento inválido.</Fluffy.Blueprints.UnFlippable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.HasInteractionCell>{0} não pode ser girado e tem um ponto de interação. Girá-lo pode levar a um posicionamento inválido.</Fluffy.Blueprints.UnRotatable.HasInteractionCell>
+	<Fluffy.Blueprints.UnRotatable.NonSquare>{0} não pode ser girado e não é quadrado. Girar o projeto levará a um posicionamento inválido de {0}.</Fluffy.Blueprints.UnRotatable.NonSquare>
+	<Fluffy.Blueprints.Plural>{0}s</Fluffy.Blueprints.Plural>
+	<Fluffy.Blueprints.Copy>Copiar</Fluffy.Blueprints.Copy>
+	<Fluffy.Blueprints.CreateFromSelection>Criar projeto</Fluffy.Blueprints.CreateFromSelection>
+	<Fluffy.Blueprints.CopyHelp>Criar um projeto temporário a partir dos objetos selecionados.\n\nClique direito: criar um projeto permanente a partir das construções selecionadas.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
+	<Fluffy.Blueprints.CopyKey>Atalho de cópia</Fluffy.Blueprints.CopyKey>
+
 </LanguageData>
