@@ -25,6 +25,10 @@
   <Fluffy.Blueprints.Copy>複製</Fluffy.Blueprints.Copy>
   <Fluffy.Blueprints.CreateFromSelection>創建藍圖</Fluffy.Blueprints.CreateFromSelection>
   <Fluffy.Blueprints.CopyHelp>從選取的物件創建臨時藍圖。\n\n右鍵：從目前選取的建築創建永久藍圖。</Fluffy.Blueprints.CopyHelp>
+  <Fluffy.Blueprints.SelectWhole>選取整個藍圖</Fluffy.Blueprints.SelectWhole>
+  <Fluffy.Blueprints.SelectWholeHelp>選取與所選部分一起放置的所有部分（藍圖和框架）。</Fluffy.Blueprints.SelectWholeHelp>
+  <Fluffy.Blueprints.RemoveWhole>移除整個藍圖</Fluffy.Blueprints.RemoveWhole>
+  <Fluffy.Blueprints.RemoveWholeHelp>取消與所選部分一起放置的所有部分（藍圖和框架）。已運到框架的材料會被丟下。</Fluffy.Blueprints.RemoveWholeHelp>
   <Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
   <Fluffy.Blueprints.CopyKey>複製快捷鍵</Fluffy.Blueprints.CopyKey>
 

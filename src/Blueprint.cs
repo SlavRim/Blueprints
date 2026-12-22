@@ -313,7 +313,7 @@ public class Blueprint: IExposable, IRenameable {
     public void Flip() {
         foreach (var item in contents) {
             var success = item.Flip();
-            if (!success && _failReasonsMentioned.Contains(success)) {
+            if (!success && !_failReasonsMentioned.Contains(success)) {
                 Messages.Message(success.reason, MessageTypeDefOf.RejectInput, false);
                 _failReasonsMentioned.Add(success);
             }

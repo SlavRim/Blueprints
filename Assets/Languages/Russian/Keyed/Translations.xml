@@ -30,6 +30,10 @@
 	<Fluffy.Blueprints.Copy>Копировать</Fluffy.Blueprints.Copy>
 	<Fluffy.Blueprints.CreateFromSelection>Создать проект</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Создать временный проект из выбранных объектов.\n\nПКМ: Создать постоянный проект из выбранных объектов.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints.SelectWhole>Выбрать весь проект</Fluffy.Blueprints.SelectWhole>
+	<Fluffy.Blueprints.SelectWholeHelp>Выбирает все части (чертежи и каркасы), размещённые вместе с выбранной.</Fluffy.Blueprints.SelectWholeHelp>
+	<Fluffy.Blueprints.RemoveWhole>Удалить весь проект</Fluffy.Blueprints.RemoveWhole>
+	<Fluffy.Blueprints.RemoveWholeHelp>Отменяет все части (чертежи и каркасы), размещённые вместе с выбранной. Уже доставленные к каркасам материалы выпадут на землю.</Fluffy.Blueprints.RemoveWholeHelp>
 
 	<!-- Options (не переводятся) -->
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>

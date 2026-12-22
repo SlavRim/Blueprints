@@ -45,6 +45,12 @@ public static class Translations {
     public static TaggedString CopyHelp            => "Fluffy.Blueprints.CopyHelp".Translate();
     public static TaggedString CreateFromSelection => "Fluffy.Blueprints.CreateFromSelection".Translate();
 
+    // Select placed blueprint command
+    public static TaggedString SelectWhole     => "Fluffy.Blueprints.SelectWhole".Translate();
+    public static TaggedString SelectWholeHelp => "Fluffy.Blueprints.SelectWholeHelp".Translate();
+    public static TaggedString RemoveWhole     => "Fluffy.Blueprints.RemoveWhole".Translate();
+    public static TaggedString RemoveWholeHelp => "Fluffy.Blueprints.RemoveWholeHelp".Translate();
+
     // Blueprint designator
     public static TaggedString Rename             => "Fluffy.Blueprints.Rename".Translate();
     public static TaggedString Remove             => "Fluffy.Blueprints.Remove".Translate();

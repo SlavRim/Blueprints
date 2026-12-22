@@ -25,6 +25,10 @@
 	<Fluffy.Blueprints.Copy>Kopieren</Fluffy.Blueprints.Copy>
 	<Fluffy.Blueprints.CreateFromSelection>Blaupause erstellen</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Erstellt eine temporäre Blaupause aus den ausgewählten Objekten.\n\nRechtsklick: Erstellt eine dauerhafte Blaupause aus den ausgewählten Gebäuden.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints.SelectWhole>Ganze Blaupause auswählen</Fluffy.Blueprints.SelectWhole>
+	<Fluffy.Blueprints.SelectWholeHelp>Wählt alle Teile (Baupläne und Rohbauten) aus, die zusammen mit dem ausgewählten platziert wurden.</Fluffy.Blueprints.SelectWholeHelp>
+	<Fluffy.Blueprints.RemoveWhole>Ganze Blaupause entfernen</Fluffy.Blueprints.RemoveWhole>
+	<Fluffy.Blueprints.RemoveWholeHelp>Bricht alle Teile (Baupläne und Rohbauten) ab, die zusammen mit dem ausgewählten platziert wurden. Bereits gelieferte Materialien werden fallen gelassen.</Fluffy.Blueprints.RemoveWholeHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Tastenbelegung zum Kopieren</Fluffy.Blueprints.CopyKey>
 

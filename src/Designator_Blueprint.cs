@@ -63,6 +63,7 @@ public class Designator_Blueprint: Designator {
     public override void DesignateSingleCell(IntVec3 origin) {
         var somethingSucceeded = false;
         var planningMode       = Event.current.shift;
+        var placedParts        = new List<(IntVec3, BuildableDef)>();
 
         // looping through cells, place where needed.
         foreach (var item in Blueprint.AvailableContents) {
@@ -75,9 +76,13 @@ public class Designator_Blueprint: Designator {
 
             if (!planningMode && placementReport == PlacementReport.CanPlace) {
                 item.Designate(origin);
+                placedParts.Add((origin + item.Position, item.BuildableDef));
                 somethingSucceeded = true;
             }
         }
+
+        // remember what was placed together, so it can be selected as a whole later
+        MapComponent_PlacedBlueprints.For(Find.CurrentMap)?.Register(placedParts);
 
         // TODO: Add succeed/failure sounds, failure reasons
         Finalize(somethingSucceeded);
@@ -298,17 +303,17 @@ public class Designator_Blueprint: Designator {
         }
 
 
-        if (KeyBindingDefOf.Designator_RotateRight.KeyDownEvent) {
+        // Flip defaults to the same key as vanilla's rotate right (E), so it takes
+        // priority: a shared key press flips instead of rotating and flipping at once.
+        if (KeyBindingDefOf2.Blueprint_Flip.KeyDownEvent) {
+            SoundDefOf.DragSlider.PlayOneShotOnCamera();
+            Blueprint.Flip();
+        } else if (KeyBindingDefOf.Designator_RotateRight.KeyDownEvent) {
             rotationDirection = RotationDirection.Clockwise;
         }
 
         if (KeyBindingDefOf.Designator_RotateLeft.KeyDownEvent) {
             rotationDirection = RotationDirection.Counterclockwise;
-        }
-
-        if (KeyBindingDefOf2.Blueprint_Flip.KeyDownEvent) {
-            SoundDefOf.DragSlider.PlayOneShotOnCamera();
-            Blueprint.Flip();
         }
 
         if (rotationDirection == RotationDirection.Clockwise) {

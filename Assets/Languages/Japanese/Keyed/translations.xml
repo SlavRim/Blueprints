@@ -29,6 +29,10 @@
   <Fluffy.Blueprints.Copy>コピー</Fluffy.Blueprints.Copy>
   <Fluffy.Blueprints.CreateFromSelection>設計図を作製</Fluffy.Blueprints.CreateFromSelection>
   <Fluffy.Blueprints.CopyHelp>現在選択されている建築物から一時的な設計図を作成します。\n\n右クリック：現在選択されている建物から保存される設計図を作成します。</Fluffy.Blueprints.CopyHelp>
+  <Fluffy.Blueprints.SelectWhole>設計図全体を選択</Fluffy.Blueprints.SelectWhole>
+  <Fluffy.Blueprints.SelectWholeHelp>選択したものと一緒に配置されたすべての部分（設計図と骨組み）を選択します。</Fluffy.Blueprints.SelectWholeHelp>
+  <Fluffy.Blueprints.RemoveWhole>設計図全体を削除</Fluffy.Blueprints.RemoveWhole>
+  <Fluffy.Blueprints.RemoveWholeHelp>選択したものと一緒に配置されたすべての部分（設計図と骨組み）を取り消します。骨組みに運ばれた資材はその場に落とされます。</Fluffy.Blueprints.RemoveWholeHelp>
 
   <!-- Options -->
   <Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>

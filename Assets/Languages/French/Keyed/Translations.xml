@@ -25,6 +25,10 @@
 	<Fluffy.Blueprints.Copy>Copier</Fluffy.Blueprints.Copy>
 	<Fluffy.Blueprints.CreateFromSelection>Créer un plan</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Créer un plan temporaire à partir des objets sélectionnés.\n\nClic droit : créer un plan permanent à partir des bâtiments sélectionnés.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints.SelectWhole>Sélectionner le plan entier</Fluffy.Blueprints.SelectWhole>
+	<Fluffy.Blueprints.SelectWholeHelp>Sélectionne toutes les parties (plans et structures) placées en même temps que celle sélectionnée.</Fluffy.Blueprints.SelectWholeHelp>
+	<Fluffy.Blueprints.RemoveWhole>Supprimer le plan entier</Fluffy.Blueprints.RemoveWhole>
+	<Fluffy.Blueprints.RemoveWholeHelp>Annule toutes les parties (plans et structures) placées en même temps que celle sélectionnée. Les matériaux déjà livrés aux structures sont déposés au sol.</Fluffy.Blueprints.RemoveWholeHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Raccourci de copie</Fluffy.Blueprints.CopyKey>
 

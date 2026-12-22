@@ -6,4 +6,5 @@ namespace Blueprints;
 [DefOf]
 public static class KeyBindingDefOf2 {
     public static KeyBindingDef Blueprint_Flip;
+    public static KeyBindingDef Blueprint_RemovePlaced;
 }

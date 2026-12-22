@@ -25,6 +25,10 @@
 	<Fluffy.Blueprints.Copy>Copiar</Fluffy.Blueprints.Copy>
 	<Fluffy.Blueprints.CreateFromSelection>Criar projeto</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Criar um projeto temporário a partir dos objetos selecionados.\n\nClique direito: criar um projeto permanente a partir das construções selecionadas.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints.SelectWhole>Selecionar projeto inteiro</Fluffy.Blueprints.SelectWhole>
+	<Fluffy.Blueprints.SelectWholeHelp>Seleciona todas as partes (projetos e estruturas) colocadas junto com a selecionada.</Fluffy.Blueprints.SelectWholeHelp>
+	<Fluffy.Blueprints.RemoveWhole>Remover projeto inteiro</Fluffy.Blueprints.RemoveWhole>
+	<Fluffy.Blueprints.RemoveWholeHelp>Cancela todas as partes (projetos e estruturas) colocadas junto com a selecionada. Os materiais já entregues às estruturas são largados no chão.</Fluffy.Blueprints.RemoveWholeHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Atalho de cópia</Fluffy.Blueprints.CopyKey>
 

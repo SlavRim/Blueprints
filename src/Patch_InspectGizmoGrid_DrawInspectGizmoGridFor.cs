@@ -12,8 +12,6 @@ namespace Blueprints;
 [HarmonyPatch(typeof(InspectGizmoGrid), nameof(InspectGizmoGrid.DrawInspectGizmoGridFor))]
 #endif
 public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor {
-    public static MethodInfo listAdd = AccessTools.Method(typeof(List<Gizmo>), nameof(List<Gizmo>.Add));
-
 #if RW_1_5_OR_GREATER
     public static MethodInfo clearInfo = AccessTools.Method(typeof(List<Gizmo>), nameof(List<Gizmo>.Clear));
 #else
@@ -26,13 +24,15 @@ public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor {
         public static FieldInfo  gizmoList = AccessTools.Field(typeof(InspectGizmoGrid), "gizmoList");
 #endif
 
-    public static MethodInfo blueprintGetter = AccessTools
-        .Property(typeof(Patch_InspectGizmoGrid_DrawInspectGizmoGridFor),
-            nameof(BlueprintCopy))
-        .GetGetMethod();
+    public static MethodInfo addGizmos = AccessTools.Method(typeof(Patch_InspectGizmoGrid_DrawInspectGizmoGridFor),
+        nameof(AddGizmos));
 
-
-    public static Command_CreateBlueprintCopyFromSelected BlueprintCopy => new();
+    // Commands decide for themselves whether to show, through Command.Visible.
+    public static void AddGizmos(List<Gizmo> gizmos) {
+        gizmos.Add(new Command_CreateBlueprintCopyFromSelected());
+        gizmos.Add(new Command_SelectPlacedBlueprint());
+        gizmos.Add(new Command_RemovePlacedBlueprint());
+    }
 
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> _instructions) {
         var instructions = _instructions.ToList();
@@ -52,10 +52,9 @@ public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor {
                           && instructions[i].Calls(clearInfo)
                           && instructions[i + 1].LoadsField(gizmoList)) {
 #endif
-                Debug.Message("injecting blueprint gizmo");
+                Debug.Message("injecting blueprint gizmos");
                 yield return new CodeInstruction(OpCodes.Ldsfld, gizmoList);
-                yield return new CodeInstruction(OpCodes.Call, blueprintGetter);
-                yield return new CodeInstruction(OpCodes.Callvirt, listAdd);
+                yield return new CodeInstruction(OpCodes.Call, addGizmos);
             }
         }
     }

@@ -3,6 +3,9 @@
   <KeyBindingDef ParentName="ArchitectBase">
     <defName>Blueprint_Flip</defName>
     <label>flip blueprint</label>
-    <defaultKeyCodeA>F</defaultKeyCodeA>
+    <defaultKeyCodeA>E</defaultKeyCodeA>
+    <ignoreConflictsWith>
+      <li>Designator_RotateRight</li>
+    </ignoreConflictsWith>
   </KeyBindingDef>
 </Defs>

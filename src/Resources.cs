@@ -12,7 +12,8 @@ public class Resources {
         Icon_Edit,
         RotLeftTex,
         RotRightTex,
-        FlipTex;
+        FlipTex,
+        Icon_RemoveBlueprint;
 
     private static readonly Material _mouseOverBracketMaterial =
         MaterialPool.MatFrom("UI/Overlays/MouseoverBracketTex", ShaderDatabase.MetaOverlay);
@@ -26,6 +27,8 @@ public class Resources {
         RotLeftTex = ContentFinder<Texture2D>.Get("UI/Widgets/RotLeft");
         RotRightTex = ContentFinder<Texture2D>.Get("UI/Widgets/RotRight");
         FlipTex = ContentFinder<Texture2D>.Get("Icons/Flip");
+        // vanilla cancel icon
+        Icon_RemoveBlueprint = ContentFinder<Texture2D>.Get("UI/Designators/Cancel");
     }
 
     public static IntVec3 Offset(IntVec2 size, Rot4 from, Rot4 to) {

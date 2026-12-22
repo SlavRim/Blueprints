@@ -29,6 +29,10 @@
 	<Fluffy.Blueprints.Copy>Copy</Fluffy.Blueprints.Copy>
 	<Fluffy.Blueprints.CreateFromSelection>Create blueprint</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Create a temporary blueprint from the selected objects.\n\nRight-Click: Create a permanent blueprint from the currently selected buildings.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints.SelectWhole>Select whole blueprint</Fluffy.Blueprints.SelectWhole>
+	<Fluffy.Blueprints.SelectWholeHelp>Select every part (blueprints and frames) that was placed together with the selected one.</Fluffy.Blueprints.SelectWholeHelp>
+	<Fluffy.Blueprints.RemoveWhole>Remove whole blueprint</Fluffy.Blueprints.RemoveWhole>
+	<Fluffy.Blueprints.RemoveWholeHelp>Cancel every part (blueprints and frames) that was placed together with the selected one. Materials already delivered to frames are dropped.</Fluffy.Blueprints.RemoveWholeHelp>
 
 	<!-- Options -->
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
