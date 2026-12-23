@@ -10,7 +10,7 @@ public enum PlacementReport {
 }
 
 public class BuildableInfo: IEquatable<BuildableInfo>, IExposable {
-    private readonly Dictionary<int, Material> _cachedMaterials = new();
+    private readonly Dictionary<(Color, LinkDirections), Material> _cachedMaterials = new();
 
     private IntVec3          _position;
     private Rot4             _rotation;
@@ -155,9 +155,91 @@ public class BuildableInfo: IEquatable<BuildableInfo>, IExposable {
             return PlacementReport.AlreadyPlaced;
         }
 
+        // a wall-mounted thing (wall lamp, wall dresser, ...) can't be placed until its wall exists. If the
+        // blueprint builds that wall itself, the attachment is fine: it's placed right after the wall.
+        if (NeedsWall && WallComesFromBlueprint(origin, Designator.CanDesignateCell(cell))) {
+            return PlacementReport.CanPlace;
+        }
+
         // finally, default to returning false.
         return PlacementReport.CanNotPlace;
     }
+
+    // Things that hang on a wall: vanilla wall lamps, and modded wall furniture, which all use a
+    // (subclass of) Placeworker_AttachedToWall.
+    public bool NeedsWall {
+        get {
+#if RW_1_5_OR_GREATER
+            if (_thingDef?.PlaceWorkers is not { } placeWorkers) {
+                return false;
+            }
+
+            for (var i = 0; i < placeWorkers.Count; i++) {
+                if (placeWorkers[i] is Placeworker_AttachedToWall) {
+                    return true;
+                }
+            }
+#endif
+            return false;
+        }
+    }
+
+    // the rotation the thing is actually built with
+    private Rot4 PlacingRotation => Rotatable ? _rotation : Rot4.North;
+
+    // whether the thing's footprint, placed at origin, covers the given cell
+    internal bool Covers(IntVec3 origin, IntVec3 cell) {
+        return _thingDef is not null &&
+               GenAdj.OccupiedRect(origin + Position, PlacingRotation, _thingDef.Size).Contains(cell);
+    }
+
+    // True when the only thing keeping this attachment from being placed is a missing wall, and every missing
+    // wall is one the blueprint places too.
+    private bool WallComesFromBlueprint(IntVec3 origin, AcceptanceReport report) {
+        var map = Find.CurrentMap;
+        if (_thingDef is null || report.Accepted || report.Reason != "MustPlaceOnWall".Translate().ToString()) {
+            return false;
+        }
+
+        var rotation = PlacingRotation;
+        var toWall   = GenAdj.CardinalDirections[rotation.AsInt];
+        foreach (var cell in GenAdj.OccupiedRect(origin + Position, rotation, _thingDef.Size)) {
+            var wallCell = cell + toWall;
+            if (!wallCell.InBounds(map)) {
+                return false;
+            }
+
+            if (!SupportsAttachments(wallCell, map) && !blueprint.PlacesWallAt(origin, wallCell)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // a wall (or the blueprint/frame of one) that attachments can hang on
+    private static bool SupportsAttachments(IntVec3 cell, Map map) {
+#if RW_1_5_OR_GREATER
+        var things = cell.GetThingList(map);
+        for (var i = 0; i < things.Count; i++) {
+            if (GenConstruct.BuiltDefOf(things[i].def) is ThingDef { building: not null } def &&
+                def.building.supportsWallAttachments &&
+                def.Fillage == FillCategory.Full) {
+                return true;
+            }
+        }
+#endif
+        return false;
+    }
+
+    // whether this is a wall that attachments can hang on
+#if RW_1_5_OR_GREATER
+    internal bool IsSupportingWall =>
+        _thingDef is { building: not null } && _thingDef.building.supportsWallAttachments &&
+        _thingDef.Fillage == FillCategory.Full;
+#else
+    internal bool IsSupportingWall => false;
+#endif
 
     public Designator_Build CreateDesignatorCopy() {
         // create a new copy
@@ -201,8 +283,28 @@ public class BuildableInfo: IEquatable<BuildableInfo>, IExposable {
         else
         {
             var color = Resources.GhostColor(CanPlace(origin));
-            var hash = color.GetHashCode() * _rotation.GetHashCode();
-            if (!_cachedMaterials.TryGetValue(hash, out var material))
+
+            // loop over cardinal directions, and set the correct bits (e.g. 1, 2, 4, 8).
+            var linkInt = 0;
+            var dirInt = 1;
+            for (var i = 0; i < 4; i++)
+            {
+                if (blueprint.ShouldLinkWith(Position + GenAdj.CardinalDirections[i], _thingDef))
+                {
+                    linkInt += dirInt;
+                }
+
+                dirInt *= 2;
+            }
+
+            // translate int to bitmask (flags)
+            var linkSet = (LinkDirections)linkInt;
+
+            // The material depends on the ghost colour and on which neighbours it links with. Neither is
+            // constant: neighbours change when the blueprint is rotated or flipped, the colour when it
+            // becomes (un)placeable, so both are part of the cache key.
+            var key = (color, linkSet);
+            if (!_cachedMaterials.TryGetValue(key, out var material))
             {
                 // get a colored version (ripped from GhostDrawer.DrawGhostThing)
                 var graphic = (Graphic_Linked)_thingDef.graphic.GetColoredVersion(ShaderDatabase.Transparent,
@@ -212,25 +314,9 @@ public class BuildableInfo: IEquatable<BuildableInfo>, IExposable {
                 // atlas contains all possible link graphics
                 var atlas = graphic.MatSingle;
 
-                // loop over cardinal directions, and set the correct bits (e.g. 1, 2, 4, 8).
-                var linkInt = 0;
-                var dirInt = 1;
-                for (var i = 0; i < 4; i++)
-                {
-                    if (blueprint.ShouldLinkWith(Position + GenAdj.CardinalDirections[i], _thingDef))
-                    {
-                        linkInt += dirInt;
-                    }
-
-                    dirInt *= 2;
-                }
-
-                // translate int to bitmask (flags)
-                var linkSet = (LinkDirections)linkInt;
-
                 // get and cache the final material
                 material = MaterialAtlasPool.SubMaterialFromAtlas(atlas, linkSet);
-                _cachedMaterials.Add(hash, material);
+                _cachedMaterials.Add(key, material);
             }
 
             // draw the thing.

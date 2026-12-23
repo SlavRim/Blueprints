@@ -65,7 +65,10 @@ public class Blueprint: IExposable, IRenameable {
 
     public List<BuildableInfo> AvailableContents {
         get {
+            // Wall-mounted things go last (OrderBy is stable): they can only be placed once the wall they
+            // hang on has been placed, so the walls of this blueprint have to be designated first.
             _availableContents ??= contents.Where(item => item.Designator.Visible)
+                .OrderBy(item => item.NeedsWall)
                 .ToList();
 
             return _availableContents;
@@ -136,6 +139,18 @@ public class Blueprint: IExposable, IRenameable {
         }
 
         return true;
+    }
+
+    // whether this blueprint, placed at origin, places a wall at the given cell that attachments can hang on
+    internal bool PlacesWallAt(IntVec3 origin, IntVec3 cell) {
+        foreach (var item in AvailableContents) {
+            if (item.IsSupportingWall && item.Covers(origin, cell) &&
+                item.CanPlace(origin) != PlacementReport.CanNotPlace) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public static bool CouldBeValidBlueprintName(string name) {

@@ -24,6 +24,13 @@ public class Designator_Blueprint: Designator {
 #endif
     public override string Label => Blueprint.name;
 
+    // Never null or empty: the Architect info box truncates the description to the space left under the readout,
+    // and on 1.7 that throws for a null string, and for an empty one when there's no space left. Throwing halfway
+    // through drawing the box left the GUI in a broken state, which also swallowed right-clicks on the button.
+    // The description lists what right-clicking offers.
+    public override string Desc =>
+        string.Join(", ", RightClickFloatMenuOptions.Select(option => option.Label).ToArray());
+
     public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions {
         get {
             var options = new List<FloatMenuOption> {
@@ -52,6 +59,19 @@ public class Designator_Blueprint: Designator {
 
             return options;
         }
+    }
+
+    // Open the right-click menu ourselves rather than relying on the gizmo grid to route the click to
+    // RightClickFloatMenuOptions: in practice right-clicking the button only played the click sound.
+    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms) {
+        var buttonRect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), 75f);
+        if (Event.current.type == EventType.MouseDown && Event.current.button == 1 && Mouse.IsOver(buttonRect)) {
+            Event.current.Use();
+            Find.WindowStack.Add(new FloatMenu(RightClickFloatMenuOptions.ToList()));
+            return new GizmoResult(GizmoState.Mouseover, null);
+        }
+
+        return base.GizmoOnGUI(topLeft, maxWidth, parms);
     }
 
     public override AcceptanceReport CanDesignateCell(IntVec3 loc) {
@@ -91,11 +111,11 @@ public class Designator_Blueprint: Designator {
     // copy-pasta from RimWorld.Designator_Place, with minor changes.
     public override void DoExtraGuiControls(float leftX, float bottomY) {
         var height = 90f;
-        var width  = 200f;
+        var width  = 260f;
 
         var margin     = 9f;
         var topMargin  = 15f;
-        var numButtons = 3;
+        var numButtons = 4;
         var button     = Mathf.Min( ( width - ( numButtons + 1 ) * margin ) / numButtons, height - topMargin );
 
         var winRect = new Rect( leftX, bottomY - height, width, height );
@@ -130,6 +150,16 @@ public class Designator_Blueprint: Designator {
                 Event.current.Use();
             }
 
+
+            // rename / remove / export: the same options as right-clicking the blueprint's button
+            var menuRect = new Rect( 4 * margin + 3 * button, topMargin, button, button );
+            TooltipHandler.TipRegion(menuRect,
+                string.Join("\n", RightClickFloatMenuOptions.Select(option => option.Label).ToArray()));
+            if (Widgets.ButtonImage(menuRect, Resources.Icon_Edit)) {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                Find.WindowStack.Add(new FloatMenu(RightClickFloatMenuOptions.ToList()));
+                Event.current.Use();
+            }
 
             if (rotationDirection != RotationDirection.None) {
                 Blueprint.Rotate(rotationDirection);
@@ -254,8 +284,9 @@ public class Designator_Blueprint: Designator {
         _panelHeight = curY;
 
         // need to give some extra offset to properly align description.
-        // also, add back in our internal offset
-        curY += 28f + oldY;
+        // also, add back in our internal offset. The readout scrolls inside the box, so it never takes up more
+        // than the box's height: going past it left the description a negative height to fit into.
+        curY = Mathf.Min(curY + 28f, outRect.height) + oldY;
     }
 
     public override bool GroupsWith(Gizmo other) {
