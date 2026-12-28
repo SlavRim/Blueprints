@@ -6,8 +6,10 @@ using Verse.Sound;
 
 namespace Blueprints;
 
-public class Command_RemovePlacedBlueprint: Command {
-    public Command_RemovePlacedBlueprint() {
+public class Command_RemovePlacedBlueprint : Command
+{
+    public Command_RemovePlacedBlueprint()
+    {
         icon = Resources.Icon_RemoveBlueprint;
         defaultLabel = Translations.RemoveWhole;
         defaultDesc = Translations.RemoveWholeHelp;
@@ -16,16 +18,19 @@ public class Command_RemovePlacedBlueprint: Command {
 
     public override bool Visible => MapComponent_PlacedBlueprints.SelectedPlacement() is not null;
 
-    public override void ProcessInput(Event ev) {
+    public override void ProcessInput(Event ev)
+    {
         base.ProcessInput(ev);
 
         var placement = MapComponent_PlacedBlueprints.SelectedPlacement();
         var component = MapComponent_PlacedBlueprints.For(Find.CurrentMap);
-        if (placement is null || component is null) {
+        if (placement is null || component is null)
+        {
             return;
         }
 
-        foreach (var ghost in component.GhostsOf(placement).ToList()) {
+        foreach (var ghost in component.GhostsOf(placement).ToList())
+        {
             Find.Selector.Deselect(ghost);
             ghost.Destroy(DestroyMode.Cancel);
         }

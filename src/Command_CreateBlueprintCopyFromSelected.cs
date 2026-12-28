@@ -3,34 +3,40 @@
 
 namespace Blueprints;
 
-public class Command_CreateBlueprintCopyFromSelected: Command {
-    public Command_CreateBlueprintCopyFromSelected() {
+public class Command_CreateBlueprintCopyFromSelected : Command
+{
+    public Command_CreateBlueprintCopyFromSelected()
+    {
         icon = Resources.Icon_AddBlueprint;
         defaultLabel = Translations.Copy;
         defaultDesc = Translations.CopyHelp;
         tutorTag = "Blueprint";
     }
 
-    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions {
-        get {
-            var options = new List<FloatMenuOption> {
-                new(Translations.CreateFromSelection, () => {
-                    Blueprint.Create(Find.Selector.SelectedObjects.OfType<Thing>()
-                        .Where(b => b.IsValidBlueprintThing()));
-                })
-            };
+    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
+    {
+        get
+        {
+            List<FloatMenuOption> options =
+            [
+
+                new(Translations.CreateFromSelection, () => Blueprint.Create(Find.Selector.SelectedObjects
+                    .OfType<Thing>()
+                    .Where(b => b.IsValidBlueprintThing())))
+            ];
             return options;
         }
     }
 
     public override bool Visible => MapComponent_Copy.Valid;
 
-    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms) {
-        var result    = base.GizmoOnGUI(topLeft, maxWidth, parms);
+    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
+    {
+        var result = base.GizmoOnGUI(topLeft, maxWidth, parms);
         var labelRect = new Rect(topLeft.x + 5, topLeft.y + 5, maxWidth, 18);
         Text.Font = GameFont.Tiny;
         var label = Mod.Settings.CopyKey.Label;
-        var size  = Text.CalcSize(label);
+        var size = Text.CalcSize(label);
         Widgets.DrawBoxSolid(new Rect(topLeft + new Vector2(3, 3), size + new Vector2(5, 0)),
             new Color(0f, 0f, 0f, .4f));
         Widgets.Label(labelRect, label);
@@ -38,7 +44,8 @@ public class Command_CreateBlueprintCopyFromSelected: Command {
         return result;
     }
 
-    public override void ProcessInput(Event ev) {
+    public override void ProcessInput(Event ev)
+    {
         base.ProcessInput(ev);
         Blueprint.Create(Find.Selector.SelectedObjects.OfType<Thing>().Where(b => b.IsValidBlueprintThing()), true);
     }

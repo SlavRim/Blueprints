@@ -2,8 +2,10 @@ using System.IO;
 
 namespace Blueprints;
 
-public class Designator_CreateBlueprint: Designator {
-    public Designator_CreateBlueprint() {
+public class Designator_CreateBlueprint : Designator
+{
+    public Designator_CreateBlueprint()
+    {
         icon = Resources.Icon_AddBlueprint;
         defaultLabel = Translations.Create;
         defaultDesc = Translations.CreateHelp;
@@ -20,21 +22,27 @@ public class Designator_CreateBlueprint: Designator {
         public override int DraggableDimensions => 2;
 #endif
 
-    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions {
-        get {
+    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
+    {
+        get
+        {
             var options = new List<FloatMenuOption>();
 
-            foreach (var file in BlueprintController.GetSavedFilesList()) {
-                var name = Path.GetFileNameWithoutExtension( file.Name );
-                if (BlueprintController.FindBlueprint(name) is null) {
+            foreach (var file in BlueprintController.GetSavedFilesList())
+            {
+                var name = Path.GetFileNameWithoutExtension(file.Name);
+                if (BlueprintController.FindBlueprint(name) is null)
+                {
                     options.Add(new FloatMenuOption(Translations.LoadFromXML(name),
-                        delegate {
+                        delegate
+                        {
                             BlueprintController.Add(BlueprintController.LoadFromXML(file.Name));
                         }));
                 }
             }
 
-            if (options.NullOrEmpty()) {
+            if (options.NullOrEmpty())
+            {
                 Messages.Message(Translations.NoStoredBlueprints,
                     MessageTypeDefOf.RejectInput);
             }
@@ -43,8 +51,9 @@ public class Designator_CreateBlueprint: Designator {
         }
     }
 
-    public override AcceptanceReport CanDesignateCell(IntVec3 loc) {
-        var things = loc.GetThingList( Map );
+    public override AcceptanceReport CanDesignateCell(IntVec3 loc)
+    {
+        var things = loc.GetThingList(Map);
         return loc.InBounds(Map) &&
                !loc.Fogged(Map) &&
                (loc.GetTerrain(Map).IsValidBlueprintTerrain() ||
@@ -52,11 +61,7 @@ public class Designator_CreateBlueprint: Designator {
                  things.Any(thing => thing.IsValidBlueprintThing())));
     }
 
-    public override void RenderHighlight(List<IntVec3> dragCells) {
-        DesignatorUtility.RenderHighlightOverSelectableCells(this, dragCells);
-    }
+    public override void RenderHighlight(List<IntVec3> dragCells) => DesignatorUtility.RenderHighlightOverSelectableCells(this, dragCells);
 
-    public override void DesignateMultiCell(IEnumerable<IntVec3> cells) {
-        Blueprint.Create(cells, Map);
-    }
+    public override void DesignateMultiCell(IEnumerable<IntVec3> cells) => Blueprint.Create(cells, Map);
 }

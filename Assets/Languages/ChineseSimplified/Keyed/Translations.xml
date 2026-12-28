@@ -25,6 +25,10 @@
   <Fluffy.Blueprints.Copy>复制</Fluffy.Blueprints.Copy>
   <Fluffy.Blueprints.CreateFromSelection>创建蓝图</Fluffy.Blueprints.CreateFromSelection>
   <Fluffy.Blueprints.CopyHelp>从选中的物体创建临时蓝图。\n\n右键：从当前选中的建筑创建永久蓝图。</Fluffy.Blueprints.CopyHelp>
+  <Fluffy.Blueprints.Move>移动</Fluffy.Blueprints.Move>
+  <Fluffy.Blueprints.MoveHelp>拾起选中的物体及其下方的地板，并放到别处。可重新安装的建筑会被重新安装；其余部分（墙壁、挂墙物品、地板）将在新位置重建，并在原处移除。</Fluffy.Blueprints.MoveHelp>
+  <Fluffy.Blueprints.CopyAreaHelp>拖动选择一个区域，复制其中的所有内容，然后将副本放到别处。</Fluffy.Blueprints.CopyAreaHelp>
+  <Fluffy.Blueprints.MoveAreaHelp>拖动选择一个区域并拾起，然后放到别处。可重新安装的建筑会被重新安装；其余部分（墙壁、挂墙物品、地板）将在新位置重建，并在原处移除。</Fluffy.Blueprints.MoveAreaHelp>
   <Fluffy.Blueprints.SelectWhole>选择整个蓝图</Fluffy.Blueprints.SelectWhole>
   <Fluffy.Blueprints.SelectWholeHelp>选择与所选部分一起放置的所有部分（蓝图和框架）。</Fluffy.Blueprints.SelectWholeHelp>
   <Fluffy.Blueprints.RemoveWhole>移除整个蓝图</Fluffy.Blueprints.RemoveWhole>

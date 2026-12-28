@@ -6,7 +6,8 @@ using System.Text.RegularExpressions;
 
 namespace Blueprints;
 #if RW_1_5_OR_GREATER
-public class Blueprint: IExposable, IRenameable {
+public class Blueprint : IExposable, IRenameable
+{
 #else
     public class Blueprint: IExposable {
 #endif
@@ -14,29 +15,50 @@ public class Blueprint: IExposable, IRenameable {
     private static readonly Regex ValidNameRegex = new(@"^[\w]+$");
 
     private List<BuildableInfo>? _availableContents;
-    private List<BuildableDef>?  _buildables;
+    private List<BuildableDef>? _buildables;
     private List<ThingDefCount> _costList;
 
-    private readonly HashSet<FailReason>                           _failReasonsMentioned = new();
+    private readonly HashSet<FailReason> _failReasonsMentioned = [];
     private Dictionary<BuildableDef, List<BuildableInfo>>? _groupedBuildables;
-    private IntVec2                                       _size;
+    private IntVec2 _size;
 
     public List<BuildableInfo> contents;
-    public bool                exported;
-    public string              name;
 
-    public Blueprint() {
+    // A temporary blueprint of existing things that are moved: placing it reinstalls what can be reinstalled,
+    // and rebuilds everything else (walls, wall-mounted things, floors) while removing the original.
+    public bool IsMove;
+
+    // whether the cell holds something that this move picks up, so it will be gone once the move is done
+    internal bool IsMoveSource(IntVec3 cell)
+    {
+        foreach (var item in contents)
+        {
+            if (item.reinstall?.Position == cell || item.removeSource?.Position == cell || item.removeFloorAt == cell)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    public bool exported;
+    public string name;
+
+    public Blueprint()
+    {
         // empty for Scribe;
     }
 
-    public Blueprint(List<BuildableInfo> contents, IntVec2 size, string defaultName = null, bool temporary = false) {
+    public Blueprint(List<BuildableInfo> contents, IntVec2 size, string defaultName = null, bool temporary = false)
+    {
         // input
         this.contents = contents;
         name = defaultName;
         _size = size;
 
         // provide reference to this blueprint in all contents
-        foreach (var item in contents) {
+        foreach (var item in contents)
+        {
             item.blueprint = this;
         }
 
@@ -44,13 +66,15 @@ public class Blueprint: IExposable, IRenameable {
         exported = false;
 
         // 'orrible default name
-        if (name is null || !CouldBeValidBlueprintName(name)) {
+        if (name is null || !CouldBeValidBlueprintName(name))
+        {
             name = Translations.DefaultBlueprintName;
         }
 
         // increment numeric suffix until we have a unique name
         var i = 1;
-        while (BlueprintController.FindBlueprint(name + "_" + i) is not null) {
+        while (BlueprintController.FindBlueprint(name + "_" + i) is not null)
+        {
             i++;
         }
 
@@ -58,52 +82,61 @@ public class Blueprint: IExposable, IRenameable {
         name = name + "_" + i;
 
         // ask for name
-        if (!temporary) {
+        if (!temporary)
+        {
             Find.WindowStack.Add(new Dialog_NameBlueprint(this));
         }
     }
 
-    public List<BuildableInfo> AvailableContents {
-        get {
+    public List<BuildableInfo> AvailableContents
+    {
+        get
+        {
             // Wall-mounted things go last (OrderBy is stable): they can only be placed once the wall they
             // hang on has been placed, so the walls of this blueprint have to be designated first.
-            _availableContents ??= contents.Where(item => item.Designator.Visible)
-                .OrderBy(item => item.NeedsWall)
-                .ToList();
+            // (parts of a move are existing buildings, whatever has been researched since)
+            _availableContents ??= [.. contents.Where(item => item.reinstall is not null || item.Designator.Visible).OrderBy(item => item.NeedsWall)];
 
             return _availableContents;
         }
     }
 
-    public List<BuildableDef> Buildables {
-        get {
-            _buildables ??= AvailableContents.Select(item => item.BuildableDef)
-                .ToList();
+    public List<BuildableDef> Buildables
+    {
+        get
+        {
+            _buildables ??= [.. AvailableContents.Select(item => item.BuildableDef)];
 
             return _buildables;
         }
     }
 
-    public List<ThingDefCount> CostListAdjusted {
-        get {
+    public List<ThingDefCount> CostListAdjusted
+    {
+        get
+        {
             _costList ??= CreateCostList();
 
             return _costList;
         }
     }
 
-    public Dictionary<BuildableDef, List<BuildableInfo>> GroupedBuildables {
-        get {
+    public Dictionary<BuildableDef, List<BuildableInfo>> GroupedBuildables
+    {
+        get
+        {
             // return cached
-            if (_groupedBuildables is not null) {
+            if (_groupedBuildables is not null)
+            {
                 return _groupedBuildables;
             }
 
             // create and cache list
             var dict = new Dictionary<BuildableDef, List<BuildableInfo>>();
 
-            foreach (var buildable in Buildables.Distinct()) {
-                dict.Add(buildable, AvailableContents.Where(bi => bi.BuildableDef == buildable).ToList());
+            foreach (var buildable in Buildables.Distinct())
+            {
+                dict.Add(buildable, [.. AvailableContents.Where(bi => bi.BuildableDef == buildable)]);
             }
 
             _groupedBuildables = dict;
@@ -119,21 +152,23 @@ public class Blueprint: IExposable, IRenameable {
     public string InspectLabel => name;
 #endif
 
-    public void ExposeData() {
+    public void ExposeData()
+    {
         Scribe_Collections.Look(ref contents, "BuildableThings", LookMode.Deep, this);
         Scribe_Values.Look(ref name, "Name");
         Scribe_Values.Look(ref _size, "Size");
         Scribe_Values.Look(ref exported, "Exported");
     }
 
-    public bool CanPlace(IntVec3 origin) {
-        return CanPlace(origin, Rot4.North);
-    }
+    public bool CanPlace(IntVec3 origin) => CanPlace(origin, Rot4.North);
 
-    public bool CanPlace(IntVec3 origin, Rot4 rotation) {
+    public bool CanPlace(IntVec3 origin, Rot4 rotation)
+    {
         // check each individual element for placement issues
-        foreach (var item in AvailableContents) {
-            if (item.CanPlace(origin) == PlacementReport.CanNotPlace) {
+        foreach (var item in AvailableContents)
+        {
+            if (item.CanPlace(origin) == PlacementReport.CanNotPlace)
+            {
                 return false;
             }
         }
@@ -142,10 +177,13 @@ public class Blueprint: IExposable, IRenameable {
     }
 
     // whether this blueprint, placed at origin, places a wall at the given cell that attachments can hang on
-    internal bool PlacesWallAt(IntVec3 origin, IntVec3 cell) {
-        foreach (var item in AvailableContents) {
+    internal bool PlacesWallAt(IntVec3 origin, IntVec3 cell)
+    {
+        foreach (var item in AvailableContents)
+        {
             if (item.IsSupportingWall && item.Covers(origin, cell) &&
-                item.CanPlace(origin) != PlacementReport.CanNotPlace) {
+                item.CanPlace(origin) != PlacementReport.CanNotPlace)
+            {
                 return true;
             }
         }
@@ -153,13 +191,16 @@ public class Blueprint: IExposable, IRenameable {
         return false;
     }
 
-    public static bool CouldBeValidBlueprintName(string name) {
-        return ValidNameRegex.IsMatch(name);
-    }
+    public static bool CouldBeValidBlueprintName(string name) => ValidNameRegex.IsMatch(name);
 
-    public static void Create(IEnumerable<IntVec3>? cells, Map map) {
+    public static void Create(IEnumerable<IntVec3>? cells, Map map, bool temporary = false, bool move = false)
+    {
+        // a move is always a one-off
+        temporary |= move;
+
         // bail out if empty
-        if (cells is null || !cells.Any()) {
+        if (cells is null || !cells.Any())
+        {
             Messages.Message(Translations.CannotCreateBlueprintNothingSelected,
                 MessageTypeDefOf.RejectInput);
             return;
@@ -179,9 +220,9 @@ public class Blueprint: IExposable, IRenameable {
         // (might be bigger than selected region, but never smaller).
         var allCells = cells.Concat(things.SelectMany(thing => thing.OccupiedRect().Cells));
 
-        var left   = allCells.Min(cell => cell.x);
-        var top    = allCells.Max(cell => cell.z);
-        var right  = allCells.Max(cell => cell.x);
+        var left = allCells.Min(cell => cell.x);
+        var top = allCells.Max(cell => cell.z);
+        var right = allCells.Max(cell => cell.x);
         var bottom = allCells.Min(cell => cell.z);
 
         // total size ( +1 because x = 2 ... x = 4 => 4 - 2 + 1 cells )
@@ -192,12 +233,14 @@ public class Blueprint: IExposable, IRenameable {
 
         // create list of buildables
         var buildables = new List<BuildableInfo>();
-        foreach (var thing in things) {
-            buildables.Add(new BuildableInfo(thing, origin));
+        foreach (var thing in things)
+        {
+            buildables.Add(NewInfo(thing, origin, move));
         }
 
-        foreach (var terrain in terrains) {
-            buildables.Add(new BuildableInfo(terrain.First, terrain.Second, origin));
+        foreach (var terrain in terrains)
+        {
+            buildables.Add(NewInfo(terrain.First, terrain.Second, origin, move));
         }
 
         // try to get a decent default name: get rooms for occupied cells, then see if there is only one type.
@@ -207,14 +250,16 @@ public class Blueprint: IExposable, IRenameable {
             .GroupBy(r => r.Role.LabelCap);
 
 #if DEBUG
-            foreach (IGrouping<TaggedString, Room> room in rooms) {
-                Blueprints.Debug.Message($"{room.Count()}x {room.Key}");
-            }
+        foreach (var room in rooms)
+        {
+            Blueprints.Debug.Message($"{room.Count()}x {room.Key}");
+        }
 #endif
 
         // only one type of room
         string defaultName = null;
-        if (rooms.Count() == 1) {
+        if (rooms.Count() == 1)
+        {
             var room = rooms.First();
             defaultName = room.Count() > 1
                 ? Translations.Plural(room.Key)
@@ -222,20 +267,72 @@ public class Blueprint: IExposable, IRenameable {
         }
 
         // add to controller - controller handles adding to designations
-        var blueprint = new Blueprint(buildables, size, defaultName);
-        BlueprintController.Add(blueprint);
+        var blueprint = new Blueprint(buildables, size, defaultName, temporary) { IsMove = move };
+        if (temporary)
+        {
+            Find.DesignatorManager.Select(new Designator_Blueprint(blueprint));
+        }
+        else
+        {
+            BlueprintController.Add(blueprint);
+        }
 
         blueprint.Debug();
     }
 
-    public static void Create(IEnumerable<Thing> things, bool temporary = false) {
+    // Select a temporary blueprint of the given things (and the floors under them), to move them elsewhere.
+    public static void CreateMove(IEnumerable<Thing> things)
+    {
+        var valid = things.Where(thing => thing.IsValidBlueprintThing()).Distinct().ToList();
+        if (valid.Count == 0)
+        {
+            Messages.Message(Translations.CannotCreateBlueprintNothingSelected, MessageTypeDefOf.RejectInput);
+            return;
+        }
+
+        Create(valid, true, true);
+    }
+
+    private static BuildableInfo NewInfo(Thing thing, IntVec3 origin, bool move)
+    {
+        var info = new BuildableInfo(thing, origin);
+        if (move)
+        {
+            if (thing.IsReinstallable())
+            {
+                info.reinstall = (Building)thing;
+            }
+            else
+            {
+                info.removeSource = thing;
+            }
+        }
+
+        return info;
+    }
+
+    private static BuildableInfo NewInfo(TerrainDef terrain, IntVec3 cell, IntVec3 origin, bool move)
+    {
+        var info = new BuildableInfo(terrain, cell, origin);
+        if (move)
+        {
+            info.removeFloorAt = cell;
+        }
+
+        return info;
+    }
+
+    public static void Create(IEnumerable<Thing> things, bool temporary = false, bool move = false)
+    {
+        things = [.. things];
+
         // get edges of blueprint area
         // (might be bigger than selected region, but never smaller).
         var cells = things.SelectMany(thing => thing.OccupiedRect().Cells);
 
-        var left   = cells.Min(cell => cell.x);
-        var top    = cells.Max(cell => cell.z);
-        var right  = cells.Max(cell => cell.x);
+        var left = cells.Min(cell => cell.x);
+        var top = cells.Max(cell => cell.z);
+        var right = cells.Max(cell => cell.x);
         var bottom = cells.Min(cell => cell.z);
 
         // total size ( +1 because x = 2 ... x = 4 => 4 - 2 + 1 cells )
@@ -246,64 +343,96 @@ public class Blueprint: IExposable, IRenameable {
 
         // create list of buildables
         var buildables = new List<BuildableInfo>();
-        foreach (var thing in things) {
-            buildables.Add(new BuildableInfo(thing, origin));
+        foreach (var thing in things)
+        {
+            buildables.Add(NewInfo(thing, origin, move));
+        }
+
+        // the floors in that area come along
+        var map = things.First().Map ?? Find.CurrentMap;
+        foreach (var cell in CellRect.FromLimits(left, bottom, right, top))
+        {
+            if (cell.InBounds(map) && cell.GetTerrain(map) is { } terrain && terrain.IsValidBlueprintTerrain())
+            {
+                buildables.Add(NewInfo(terrain, cell, origin, move));
+            }
         }
 
         // add to controller - controller handles adding to designations
-        var blueprint = new Blueprint(buildables, size, "Selection", temporary);
-        if (temporary) {
+        var blueprint = new Blueprint(buildables, size, "Selection", temporary) { IsMove = move };
+        if (temporary)
+        {
             Find.DesignatorManager.Select(new Designator_Blueprint(blueprint));
-        } else {
+        }
+        else
+        {
             BlueprintController.Add(blueprint);
         }
 
         blueprint.Debug();
     }
 
-    private List<ThingDefCount> CreateCostList() {
+    private List<ThingDefCount> CreateCostList()
+    {
         // set up a temporary dictionary to make adding costs easier
         var costdict = new Dictionary<ThingDef, int>();
 
         // loop over all buildables
-        foreach (var item in AvailableContents) {
-            foreach (var cost in item.BuildableDef.CostListAdjusted(item.Stuff, false)) {
-                if (cost?.thingDef is null) {
+        foreach (var item in AvailableContents)
+        {
+            // reinstalling is free
+            if (item.reinstall is not null)
+            {
+                continue;
+            }
+
+            foreach (var cost in item.BuildableDef.CostListAdjusted(item.Stuff, false))
+            {
+                if (cost?.thingDef is null)
+                {
                     continue;
                 }
 
                 // add up all construction costs
-                if (costdict.ContainsKey(cost.thingDef)) {
+                if (costdict.ContainsKey(cost.thingDef))
+                {
                     costdict[cost.thingDef] += cost.count;
-                } else {
+                }
+                else
+                {
                     costdict.Add(cost.thingDef, cost.count);
                 }
             }
         }
 
         // return a list of thingcounts, in descending cost order.
-        return costdict.Select(pair => new ThingDefCount(pair.Key, pair.Value))
-            .OrderByDescending(tc => tc.Count).ToList();
+        return [.. costdict.Select(pair => new ThingDefCount(pair.Key, pair.Value)).OrderByDescending(tc => tc.Count)];
     }
 
     [Conditional("DEBUG")]
-    public void Debug() {
+    public void Debug()
+    {
         Log.Message(_size.ToString());
 
-        foreach (var thing in contents) {
+        foreach (var thing in contents)
+        {
             Log.Message(thing.ToString());
             Log.Message($"Available: {AvailableContents.Contains(thing)}");
         }
     }
 
-    public void DrawGhost(IntVec3 origin) {
-        foreach (var item in AvailableContents) {
+    public void DrawGhost(IntVec3 origin)
+    {
+        foreach (var item in AvailableContents)
+        {
             item.DrawGhost(origin);
         }
     }
 
-    public void DrawStuffMenu(BuildableDef buildable) {
-        if (!(buildable is ThingDef thing) || thing.costStuffCount <= 0 || thing.stuffCategories.NullOrEmpty()) {
+    public void DrawStuffMenu(BuildableDef buildable)
+    {
+        if (buildable is not ThingDef thing || thing.costStuffCount <= 0 || thing.stuffCategories.NullOrEmpty())
+        {
             return;
         }
 
@@ -316,7 +445,8 @@ public class Blueprint: IExposable, IRenameable {
                             cat)));
 
         var options = new List<FloatMenuOption>();
-        foreach (var stuff in stuffOptions) {
+        foreach (var stuff in stuffOptions)
+        {
             options.Add(new FloatMenuOption(
                 stuff.LabelCap + " (" + Find.CurrentMap.resourceCounter.GetCount(stuff) + ")",
                 delegate { SetStuffFor(buildable, stuff); }));
@@ -325,55 +455,62 @@ public class Blueprint: IExposable, IRenameable {
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
-    public void Flip() {
-        foreach (var item in contents) {
+    public void Flip()
+    {
+        foreach (var item in contents)
+        {
             var success = item.Flip();
-            if (!success && !_failReasonsMentioned.Contains(success)) {
+            if (!success && !_failReasonsMentioned.Contains(success))
+            {
                 Messages.Message(success.reason, MessageTypeDefOf.RejectInput, false);
                 _failReasonsMentioned.Add(success);
             }
         }
     }
 
-    public static AcceptanceReport IsValidBlueprintName(string name) {
-        if (!CouldBeValidBlueprintName(name)) {
+    public static AcceptanceReport IsValidBlueprintName(string name)
+    {
+        if (!CouldBeValidBlueprintName(name))
+        {
             return new AcceptanceReport(Translations.InvalidBlueprintName(name));
         }
 
         // TODO: figure out why this doesn't work
-        if (BlueprintController.FindBlueprint(name) is not null) {
-            return new AcceptanceReport(Translations.NameAlreadyTaken(name));
-        }
-
-        return true;
+        return BlueprintController.FindBlueprint(name) is not null ? new AcceptanceReport(Translations.NameAlreadyTaken(name)) : (AcceptanceReport)true;
     }
 
     // called when the parent designator is selected, this resets the buildables cache
     // so that newly unlocked research can be properly applied.
-    public void RecacheBuildables() {
+    public void RecacheBuildables()
+    {
         _availableContents = null;
         _buildables = null;
         _groupedBuildables = null;
         _costList = null;
     }
 
-    public void Rotate(RotationDirection direction) {
+    public void Rotate(RotationDirection direction)
+    {
         _size = _size.Rotated();
-        foreach (var item in contents) {
+        foreach (var item in contents)
+        {
             var success = item.Rotate(direction);
-            if (!success && !_failReasonsMentioned.Contains(success)) {
+            if (!success && !_failReasonsMentioned.Contains(success))
+            {
                 Messages.Message(success.reason, MessageTypeDefOf.RejectInput, false);
                 _failReasonsMentioned.Add(success);
             }
         }
     }
 
-    private void SetStuffFor(BuildableDef buildableDef, ThingDef stuff) {
+    private void SetStuffFor(BuildableDef buildableDef, ThingDef stuff)
+    {
         // get all buildables of this type
         var buildables = contents.Where(bi => bi.BuildableDef == buildableDef);
 
         // set them to use the new stuff def
-        foreach (var buildable in buildables) {
+        foreach (var buildable in buildables)
+        {
             buildable.Stuff = stuff;
         }
 
@@ -381,20 +518,24 @@ public class Blueprint: IExposable, IRenameable {
         RecacheBuildables();
     }
 
-    protected internal bool ShouldLinkWith(IntVec3 position, ThingDef thingDef) {
+    protected internal bool ShouldLinkWith(IntVec3 position, ThingDef thingDef)
+    {
         // get things at neighbouring position
         var thingsAtPosition = AvailableContents
             .Where(item => item.Position == position && item.BuildableDef is ThingDef)
             .Select(item => item.BuildableDef as ThingDef);
 
         // if there's nothing there, there's nothing to link with
-        if (!thingsAtPosition.Any()) {
+        if (!thingsAtPosition.Any())
+        {
             return false;
         }
 
         // loop over things to see if any of the things at the neighbouring location share a linkFlag with the thingDef we're looking at
-        foreach (var thing in thingsAtPosition) {
-            if ((thing.graphicData.linkFlags & thingDef.graphicData.linkFlags) != LinkFlags.None) {
+        foreach (var thing in thingsAtPosition)
+        {
+            if ((thing.graphicData.linkFlags & thingDef.graphicData.linkFlags) != LinkFlags.None)
+            {
                 return true;
             }
         }

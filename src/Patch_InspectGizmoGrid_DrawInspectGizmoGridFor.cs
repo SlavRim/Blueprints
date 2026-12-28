@@ -11,7 +11,8 @@ namespace Blueprints;
 #else
 [HarmonyPatch(typeof(InspectGizmoGrid), nameof(InspectGizmoGrid.DrawInspectGizmoGridFor))]
 #endif
-public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor {
+public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor
+{
 #if RW_1_5_OR_GREATER
     public static MethodInfo clearInfo = AccessTools.Method(typeof(List<Gizmo>), nameof(List<Gizmo>.Clear));
 #else
@@ -19,7 +20,7 @@ public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor {
         public static FieldInfo  objList   = AccessTools.Field(typeof(InspectGizmoGrid), "objList");
 #endif
 #if RW_1_6_OR_GREATER
-    public static FieldInfo  gizmoList = AccessTools.Field(typeof(GizmoGridDrawer), "gizmoList");
+    public static FieldInfo gizmoList = AccessTools.Field(typeof(GizmoGridDrawer), "gizmoList");
 #else
         public static FieldInfo  gizmoList = AccessTools.Field(typeof(InspectGizmoGrid), "gizmoList");
 #endif
@@ -28,23 +29,28 @@ public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor {
         nameof(AddGizmos));
 
     // Commands decide for themselves whether to show, through Command.Visible.
-    public static void AddGizmos(List<Gizmo> gizmos) {
+    public static void AddGizmos(List<Gizmo> gizmos)
+    {
         gizmos.Add(new Command_CreateBlueprintCopyFromSelected());
+        gizmos.Add(new Command_MoveSelected());
         gizmos.Add(new Command_SelectPlacedBlueprint());
         gizmos.Add(new Command_RemovePlacedBlueprint());
     }
 
-    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> _instructions) {
+    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> _instructions)
+    {
         var instructions = _instructions.ToList();
 
 
-        for (var i = 0; i < instructions.Count; i++) {
+        for (var i = 0; i < instructions.Count; i++)
+        {
             yield return instructions[i];
 
 #if RW_1_5_OR_GREATER
             // after gizmoList.Clear()
             if (i > 0 && instructions[i - 1].LoadsField(gizmoList)
-                      && instructions[i].Calls(clearInfo)) {
+                      && instructions[i].Calls(clearInfo))
+            {
 #else
                 // 1.3/1.4: after objList.Clear(), where gizmoList is loaded next (the pattern Blueprints 3.x used)
                 if (i > 0 && i + 1 < instructions.Count

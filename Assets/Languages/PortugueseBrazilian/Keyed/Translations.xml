@@ -25,6 +25,10 @@
 	<Fluffy.Blueprints.Copy>Copiar</Fluffy.Blueprints.Copy>
 	<Fluffy.Blueprints.CreateFromSelection>Criar projeto</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Criar um projeto temporário a partir dos objetos selecionados.\n\nClique direito: criar um projeto permanente a partir das construções selecionadas.</Fluffy.Blueprints.CopyHelp>
+	<Fluffy.Blueprints.Move>Mover</Fluffy.Blueprints.Move>
+	<Fluffy.Blueprints.MoveHelp>Pega os objetos selecionados e os pisos sob eles e os coloca em outro lugar. As construções que podem ser reinstaladas são reinstaladas; o resto (paredes, objetos de parede, pisos) é reconstruído lá e removido daqui.</Fluffy.Blueprints.MoveHelp>
+	<Fluffy.Blueprints.CopyAreaHelp>Arraste sobre uma área para copiar tudo o que há nela. Depois coloque a cópia em outro lugar.</Fluffy.Blueprints.CopyAreaHelp>
+	<Fluffy.Blueprints.MoveAreaHelp>Arraste sobre uma área para pegá-la e depois coloque-a em outro lugar. As construções que podem ser reinstaladas são reinstaladas; o resto (paredes, objetos de parede, pisos) é reconstruído lá e removido daqui.</Fluffy.Blueprints.MoveAreaHelp>
 	<Fluffy.Blueprints.SelectWhole>Selecionar projeto inteiro</Fluffy.Blueprints.SelectWhole>
 	<Fluffy.Blueprints.SelectWholeHelp>Seleciona todas as partes (projetos e estruturas) colocadas junto com a selecionada.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Remover projeto inteiro</Fluffy.Blueprints.RemoveWhole>
