@@ -30,9 +30,9 @@
 	<Fluffy.Blueprints.CreateFromSelection>Create blueprint</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Create a temporary blueprint from the selected objects.\n\nRight-Click: Create a permanent blueprint from the currently selected buildings.</Fluffy.Blueprints.CopyHelp>
 	<Fluffy.Blueprints.Move>Move</Fluffy.Blueprints.Move>
-	<Fluffy.Blueprints.MoveHelp>Pick up the selected things and the floors under them and place them somewhere else. Buildings that can be reinstalled are reinstalled; everything else (walls, wall-mounted things, floors) is rebuilt there and removed here.</Fluffy.Blueprints.MoveHelp>
+	<Fluffy.Blueprints.MoveHelp>Pick up the selected things and the floors under them and place them somewhere else. Buildings that can be reinstalled are reinstalled; everything that can't be minified (usually walls and floors) is rebuilt there and removed here.</Fluffy.Blueprints.MoveHelp>
 	<Fluffy.Blueprints.CopyAreaHelp>Drag over an area to copy everything in it. Then place the copy somewhere else.</Fluffy.Blueprints.CopyAreaHelp>
-	<Fluffy.Blueprints.MoveAreaHelp>Drag over an area to pick it up, then place it somewhere else. Buildings that can be reinstalled are reinstalled; everything else (walls, wall-mounted things, floors) is rebuilt there and removed here.</Fluffy.Blueprints.MoveAreaHelp>
+	<Fluffy.Blueprints.MoveAreaHelp>Drag over an area to pick it up, then place it somewhere else. Buildings that can be reinstalled are reinstalled; everything that can't be minified (usually walls and floors) is rebuilt there and removed here.</Fluffy.Blueprints.MoveAreaHelp>
 	<Fluffy.Blueprints.SelectWhole>Select whole blueprint</Fluffy.Blueprints.SelectWhole>
 	<Fluffy.Blueprints.SelectWholeHelp>Select every part (blueprints and frames) that was placed together with the selected one.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Remove whole blueprint</Fluffy.Blueprints.RemoveWhole>

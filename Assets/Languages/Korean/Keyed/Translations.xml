@@ -26,9 +26,9 @@
 	<Fluffy.Blueprints.CreateFromSelection>청사진 만들기</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>선택한 물체로 임시 청사진을 만듭니다.\n\n오른쪽 클릭: 현재 선택한 건물로 영구 청사진을 만듭니다.</Fluffy.Blueprints.CopyHelp>
 	<Fluffy.Blueprints.Move>이동</Fluffy.Blueprints.Move>
-	<Fluffy.Blueprints.MoveHelp>선택한 물체와 그 아래 바닥을 들어 다른 곳에 놓습니다. 재설치할 수 있는 건물은 재설치되고, 나머지(벽, 벽걸이 물체, 바닥)는 그곳에 새로 짓고 이곳에서는 철거합니다.</Fluffy.Blueprints.MoveHelp>
+	<Fluffy.Blueprints.MoveHelp>선택한 물체와 그 아래 바닥을 들어 다른 곳에 놓습니다. 재설치할 수 있는 건물은 재설치되고, 포장할 수 없는 것(주로 벽과 바닥)은 그곳에 새로 짓고 이곳에서는 철거합니다.</Fluffy.Blueprints.MoveHelp>
 	<Fluffy.Blueprints.CopyAreaHelp>영역을 드래그하여 그 안의 모든 것을 복사한 다음, 다른 곳에 복사본을 놓습니다.</Fluffy.Blueprints.CopyAreaHelp>
-	<Fluffy.Blueprints.MoveAreaHelp>영역을 드래그하여 들어 올린 다음 다른 곳에 놓습니다. 재설치할 수 있는 건물은 재설치되고, 나머지(벽, 벽걸이 물체, 바닥)는 그곳에 새로 짓고 이곳에서는 철거합니다.</Fluffy.Blueprints.MoveAreaHelp>
+	<Fluffy.Blueprints.MoveAreaHelp>영역을 드래그하여 들어 올린 다음 다른 곳에 놓습니다. 재설치할 수 있는 건물은 재설치되고, 포장할 수 없는 것(주로 벽과 바닥)은 그곳에 새로 짓고 이곳에서는 철거합니다.</Fluffy.Blueprints.MoveAreaHelp>
 	<Fluffy.Blueprints.SelectWhole>청사진 전체 선택</Fluffy.Blueprints.SelectWhole>
 	<Fluffy.Blueprints.SelectWholeHelp>선택한 것과 함께 배치된 모든 부분(청사진과 골조)을 선택합니다.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>청사진 전체 제거</Fluffy.Blueprints.RemoveWhole>

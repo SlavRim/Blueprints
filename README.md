@@ -31,6 +31,13 @@ Once you've created a blueprint, you can use the new button to place copies of t
 
 _NOTE: You can shift-click with a designator selected to use the planning mode. In this case, any walls in the blueprint will be used to create a plan for your future rooms. This might be useful for mining out the required space._
 
+**Copy & move**
+
+Besides permanent blueprints you can copy or move existing constructions without creating a saved blueprint:
+
+- **Copy** (area button, or hotkey **Ctrl+C**, configurable in the keybinding settings) makes a temporary blueprint of everything in the dragged area or the current selection. Place it anywhere, as many times as you like; nothing is saved. With a selection, right click the **Copy** button to turn it into a permanent blueprint instead.
+- **Move** picks up an area (or, with several things selected, the selection) and the floors under it, and lets you place it somewhere else. Anything that can be minified gets a reinstall order, including wall-mounted buildings and everything made minifiable by mods like Minify Everything. Only what can't be minified (usually walls and floors) is rebuilt at the new spot and removed from the old one. A move is always a one-off.
+
 **Rotate & flip blueprints**
 
 While placing a blueprint, rotate it with the normal rotate keys (Q/E by default), the on-screen arrows, or a middle-click. Press **E** (or the middle on-screen button) to flip it left-to-right, mirroring the layout the way you would flip a building plan. Buildings facing east or west turn to face the other way. Because flip shares E with vanilla's 'rotate right', flip wins while placing a blueprint; rotate right is still available with the on-screen button and middle-click. Both keys can be changed in the game's keybinding settings.

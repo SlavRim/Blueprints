@@ -26,9 +26,9 @@
 	<Fluffy.Blueprints.CreateFromSelection>Blaupause erstellen</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Erstellt eine temporäre Blaupause aus den ausgewählten Objekten.\n\nRechtsklick: Erstellt eine dauerhafte Blaupause aus den ausgewählten Gebäuden.</Fluffy.Blueprints.CopyHelp>
 	<Fluffy.Blueprints.Move>Verschieben</Fluffy.Blueprints.Move>
-	<Fluffy.Blueprints.MoveHelp>Hebt die ausgewählten Dinge und die Böden darunter auf und stellt sie woanders wieder ab. Neu installierbare Gebäude werden neu installiert; alles andere (Wände, Wandobjekte, Böden) wird dort neu gebaut und hier entfernt.</Fluffy.Blueprints.MoveHelp>
+	<Fluffy.Blueprints.MoveHelp>Hebt die ausgewählten Dinge und die Böden darunter auf und stellt sie woanders wieder ab. Neu installierbare Gebäude werden neu installiert; alles, was nicht minifiziert werden kann (meist Wände und Böden), wird dort neu gebaut und hier entfernt.</Fluffy.Blueprints.MoveHelp>
 	<Fluffy.Blueprints.CopyAreaHelp>Ziehe einen Bereich auf, um alles darin zu kopieren. Platziere die Kopie dann woanders.</Fluffy.Blueprints.CopyAreaHelp>
-	<Fluffy.Blueprints.MoveAreaHelp>Ziehe einen Bereich auf, um ihn aufzuheben, und platziere ihn dann woanders. Neu installierbare Gebäude werden neu installiert; alles andere (Wände, Wandobjekte, Böden) wird dort neu gebaut und hier entfernt.</Fluffy.Blueprints.MoveAreaHelp>
+	<Fluffy.Blueprints.MoveAreaHelp>Ziehe einen Bereich auf, um ihn aufzuheben, und platziere ihn dann woanders. Neu installierbare Gebäude werden neu installiert; alles, was nicht minifiziert werden kann (meist Wände und Böden), wird dort neu gebaut und hier entfernt.</Fluffy.Blueprints.MoveAreaHelp>
 	<Fluffy.Blueprints.SelectWhole>Ganze Blaupause auswählen</Fluffy.Blueprints.SelectWhole>
 	<Fluffy.Blueprints.SelectWholeHelp>Wählt alle Teile (Baupläne und Rohbauten) aus, die zusammen mit dem ausgewählten platziert wurden.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Ganze Blaupause entfernen</Fluffy.Blueprints.RemoveWhole>
