@@ -26,14 +26,16 @@
 	<Fluffy.Blueprints.CreateFromSelection>Blaupause erstellen</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Erstellt eine temporäre Blaupause aus den ausgewählten Objekten.\n\nRechtsklick: Erstellt eine dauerhafte Blaupause aus den ausgewählten Gebäuden.</Fluffy.Blueprints.CopyHelp>
 	<Fluffy.Blueprints.Move>Verschieben</Fluffy.Blueprints.Move>
-	<Fluffy.Blueprints.MoveHelp>Hebt die ausgewählten Dinge und die Böden darunter auf und stellt sie woanders wieder ab. Neu installierbare Gebäude werden neu installiert; alles, was nicht minifiziert werden kann (meist Wände und Böden), wird dort neu gebaut und hier entfernt.</Fluffy.Blueprints.MoveHelp>
+	<Fluffy.Blueprints.MoveBlueprintHelp>Hebt diese Blaupause auf, mit deren Bau noch nicht begonnen wurde, und stellt sie woanders ab.</Fluffy.Blueprints.MoveBlueprintHelp>
+	<Fluffy.Blueprints.MoveHelp>Hebt die ausgewählten Dinge auf und stellt sie woanders wieder ab. Neu installierbare Gebäude werden neu installiert; alles, was nicht minifiziert werden kann (meist Wände), wird dort neu gebaut und hier entfernt. Rechtsklick: Böden mitnehmen. Sie werden nur am neuen Ort gebaut; die alten bleiben.</Fluffy.Blueprints.MoveHelp>
 	<Fluffy.Blueprints.CopyAreaHelp>Ziehe einen Bereich auf, um alles darin zu kopieren. Platziere die Kopie dann woanders.</Fluffy.Blueprints.CopyAreaHelp>
-	<Fluffy.Blueprints.MoveAreaHelp>Ziehe einen Bereich auf, um ihn aufzuheben, und platziere ihn dann woanders. Neu installierbare Gebäude werden neu installiert; alles, was nicht minifiziert werden kann (meist Wände und Böden), wird dort neu gebaut und hier entfernt.</Fluffy.Blueprints.MoveAreaHelp>
+	<Fluffy.Blueprints.MoveAreaHelp>Ziehe einen Bereich auf, um ihn aufzuheben, und platziere ihn dann woanders. Neu installierbare Gebäude werden neu installiert; alles, was nicht minifiziert werden kann (meist Wände), wird dort neu gebaut und hier entfernt. Rechtsklick: Böden mitnehmen. Sie werden nur am neuen Ort gebaut; die alten bleiben.</Fluffy.Blueprints.MoveAreaHelp>
 	<Fluffy.Blueprints.SelectWhole>Ganze Blaupause auswählen</Fluffy.Blueprints.SelectWhole>
 	<Fluffy.Blueprints.SelectWholeHelp>Wählt alle Teile (Baupläne und Rohbauten) aus, die zusammen mit dem ausgewählten platziert wurden.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Ganze Blaupause entfernen</Fluffy.Blueprints.RemoveWhole>
 	<Fluffy.Blueprints.RemoveWholeHelp>Bricht alle Teile (Baupläne und Rohbauten) ab, die zusammen mit dem ausgewählten platziert wurden. Bereits gelieferte Materialien werden fallen gelassen.</Fluffy.Blueprints.RemoveWholeHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Tastenbelegung zum Kopieren</Fluffy.Blueprints.CopyKey>
+	<Fluffy.Blueprints.FloorsOn>Mit Böden</Fluffy.Blueprints.FloorsOn>
 
 </LanguageData>

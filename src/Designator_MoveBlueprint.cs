@@ -11,8 +11,8 @@ public class Designator_MoveBlueprint : Designator_CreateBlueprint
         defaultDesc = Translations.MoveAreaHelp;
     }
 
-    // nothing to import here
-    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions => [];
+    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions => [WithFloorsOption()];
 
-    public override void DesignateMultiCell(IEnumerable<IntVec3> cells) => Blueprint.Create(cells, Map, true, true);
+    public override void DesignateMultiCell(IEnumerable<IntVec3> cells) =>
+        Blueprint.Create(cells, Map, true, true, WithFloors);
 }

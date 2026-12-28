@@ -23,6 +23,8 @@ public class Resources
 
     static Resources()
     {
+        Blueprint_InstallGhost.Setup();
+        CompProperties_MoveBlueprint.AddToBlueprintDefs();
         Icon_AddBlueprint = ContentFinder<Texture2D>.Get("Icons/AddBlueprint");
         Icon_Blueprint = ContentFinder<Texture2D>.Get("Icons/Blueprint");
         Icon_Edit = ContentFinder<Texture2D>.Get("Icons/Edit");

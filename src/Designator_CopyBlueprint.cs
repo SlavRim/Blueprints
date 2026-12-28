@@ -9,8 +9,8 @@ public class Designator_CopyBlueprint : Designator_CreateBlueprint
         defaultDesc = Translations.CopyAreaHelp;
     }
 
-    // nothing to import here
-    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions => [];
+    public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions => [WithFloorsOption()];
 
-    public override void DesignateMultiCell(IEnumerable<IntVec3> cells) => Blueprint.Create(cells, Map, true);
+    public override void DesignateMultiCell(IEnumerable<IntVec3> cells) =>
+        Blueprint.Create(cells, Map, true, withFloors: WithFloors);
 }

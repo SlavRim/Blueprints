@@ -19,14 +19,15 @@ public class Command_CreateBlueprintCopyFromSelected : Command
         {
             List<FloatMenuOption> options =
             [
-
-                new(Translations.CreateFromSelection, () => Blueprint.Create(Find.Selector.SelectedObjects
-                    .OfType<Thing>()
-                    .Where(b => b.IsValidBlueprintThing())))
+                FloorsOption.With(() => Blueprint.Create(SelectedThings(), true, withFloors: true)),
+                new(Translations.CreateFromSelection, () => Blueprint.Create(SelectedThings()))
             ];
             return options;
         }
     }
+
+    private static IEnumerable<Thing> SelectedThings() =>
+        Find.Selector.SelectedObjects.OfType<Thing>().Where(b => b.IsValidBlueprintThing());
 
     public override bool Visible => MapComponent_Copy.Valid;
 
@@ -47,6 +48,6 @@ public class Command_CreateBlueprintCopyFromSelected : Command
     public override void ProcessInput(Event ev)
     {
         base.ProcessInput(ev);
-        Blueprint.Create(Find.Selector.SelectedObjects.OfType<Thing>().Where(b => b.IsValidBlueprintThing()), true);
+        Blueprint.Create(SelectedThings(), true, withFloors: false);
     }
 }

@@ -31,9 +31,10 @@
 	<Fluffy.Blueprints.CreateFromSelection>Создать проект</Fluffy.Blueprints.CreateFromSelection>
 	<Fluffy.Blueprints.CopyHelp>Создать временный проект из выбранных объектов.\n\nПКМ: Создать постоянный проект из выбранных объектов.</Fluffy.Blueprints.CopyHelp>
 	<Fluffy.Blueprints.Move>Переместить</Fluffy.Blueprints.Move>
-	<Fluffy.Blueprints.MoveHelp>Поднять выбранные объекты и пол под ними и поставить в другом месте. Постройки, которые можно переустановить, переустанавливаются; всё, что нельзя упаковать (обычно стены и полы), строится заново там и убирается здесь.</Fluffy.Blueprints.MoveHelp>
+	<Fluffy.Blueprints.MoveBlueprintHelp>Поднять этот проект, строительство которого ещё не началось, и поставить в другом месте.</Fluffy.Blueprints.MoveBlueprintHelp>
+	<Fluffy.Blueprints.MoveHelp>Поднять выбранные объекты и поставить в другом месте. Постройки, которые можно переустановить, переустанавливаются; всё, что нельзя упаковать (обычно стены), строится заново там и убирается здесь. ПКМ: взять и полы. Они строятся только на новом месте; старые остаются.</Fluffy.Blueprints.MoveHelp>
 	<Fluffy.Blueprints.CopyAreaHelp>Выделите область, чтобы скопировать всё в ней. Затем поставьте копию в другом месте.</Fluffy.Blueprints.CopyAreaHelp>
-	<Fluffy.Blueprints.MoveAreaHelp>Выделите область, чтобы поднять её содержимое, затем поставьте в другом месте. Постройки, которые можно переустановить, переустанавливаются; всё, что нельзя упаковать (обычно стены и полы), строится заново там и убирается здесь.</Fluffy.Blueprints.MoveAreaHelp>
+	<Fluffy.Blueprints.MoveAreaHelp>Выделите область, чтобы поднять её содержимое, затем поставьте в другом месте. Постройки, которые можно переустановить, переустанавливаются; всё, что нельзя упаковать (обычно стены), строится заново там и убирается здесь. ПКМ: взять и полы. Они строятся только на новом месте; старые остаются.</Fluffy.Blueprints.MoveAreaHelp>
 	<Fluffy.Blueprints.SelectWhole>Выбрать весь проект</Fluffy.Blueprints.SelectWhole>
 	<Fluffy.Blueprints.SelectWholeHelp>Выбирает все части (чертежи и каркасы), размещённые вместе с выбранной.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Удалить весь проект</Fluffy.Blueprints.RemoveWhole>
@@ -42,4 +43,5 @@
 	<!-- Options (не переводятся) -->
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Copy keybinding</Fluffy.Blueprints.CopyKey>
+	<Fluffy.Blueprints.FloorsOn>С полами</Fluffy.Blueprints.FloorsOn>
 </LanguageData>

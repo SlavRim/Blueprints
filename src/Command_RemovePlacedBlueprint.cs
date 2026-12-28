@@ -1,7 +1,7 @@
 using Verse.Sound;
 
 // Command_RemovePlacedBlueprint.cs
-// Shown when a part (vanilla blueprint or frame) of a placed Blueprints blueprint is selected;
+// Shown on every part (vanilla blueprint or frame) of a placed Blueprints blueprint (see Patch_Blueprint_GetGizmos);
 // cancels every remaining part of that placement, like vanilla's cancel (frames refund materials).
 
 namespace Blueprints;
@@ -16,8 +16,6 @@ public class Command_RemovePlacedBlueprint : Command
         hotKey = KeyBindingDefOf2.Blueprint_RemovePlaced;
     }
 
-    public override bool Visible => MapComponent_PlacedBlueprints.SelectedPlacement() is not null;
-
     public override void ProcessInput(Event ev)
     {
         base.ProcessInput(ev);
@@ -26,6 +24,8 @@ public class Command_RemovePlacedBlueprint : Command
         var component = MapComponent_PlacedBlueprints.For(Find.CurrentMap);
         if (placement is null || component is null)
         {
+            // a lone ghost of something unbuildable is its own whole blueprint
+            RemoveSelectedGhosts();
             return;
         }
 
@@ -36,6 +36,17 @@ public class Command_RemovePlacedBlueprint : Command
         }
 
         component.Forget(placement);
+        SoundDefOf.Designate_Cancel.PlayOneShotOnCamera();
+    }
+
+    private static void RemoveSelectedGhosts()
+    {
+        foreach (var ghost in Find.Selector.SelectedObjects.OfType<Blueprint_InstallGhost>().ToList())
+        {
+            Find.Selector.Deselect(ghost);
+            ghost.Destroy(DestroyMode.Cancel);
+        }
+
         SoundDefOf.Designate_Cancel.PlayOneShotOnCamera();
     }
 }

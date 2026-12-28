@@ -22,16 +22,14 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
 
     public Blueprint blueprint;
 
-    // Set for the parts of a "move" blueprint: the existing building this part stands for. Placing the part
-    // schedules a reinstall of that building instead of building a new one.
-    public Building? reinstall;
+    // Set for the parts of a "move" blueprint: the existing building (or minified thing) this part stands for.
+    // Placing the part schedules a reinstall of that building, or an install of that minified thing, instead of
+    // building a new one.
+    public Thing? reinstall;
 
     // Also for the parts of a move, for what can't be reinstalled: the original, which is removed once this
-    // part has been placed elsewhere (deconstructed, or cancelled when it is still a blueprint or frame) ...
+    // part has been placed elsewhere (deconstructed, or cancelled when it is still a blueprint or frame).
     public Thing? removeSource;
-
-    // ... or the cell of the original floor, which is removed.
-    public IntVec3? removeFloorAt;
 
     public BuildableInfo(Blueprint blueprint) => this.blueprint = blueprint;// scribe
 
@@ -111,6 +109,12 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
         }
     }
 
+    // whether it can be built from scratch (a minifiable thing that nobody can construct only has its reinstall)
+    public bool Buildable => BuildableDef is not ThingDef thingDef || thingDef.BuildableByPlayer;
+
+    // whether it can at least get an install blueprint, to be filled by a minified copy
+    public bool Ghostable => _thingDef?.installBlueprintDef?.thingClass == typeof(Blueprint_InstallGhost);
+
     public bool Rotatable => BuildableDef is ThingDef thingDef && thingDef.rotatable;
 
     public bool Square => BuildableDef is not ThingDef thingDef || thingDef.Size.x == thingDef.Size.z;
@@ -162,8 +166,34 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
             return CanReinstall(origin, cell);
         }
 
+        // nothing can build this: it only gets an install blueprint (see Blueprint_InstallGhost), which is allowed
+        // wherever the real thing would fit
+        if (!Buildable)
+        {
+            if (!Ghostable)
+            {
+                return PlacementReport.CanNotPlace;
+            }
+
+            var things = cell.GetThingList(Find.CurrentMap);
+            for (var i = 0; i < things.Count; i++)
+            {
+                // what a move picks up is replaced anyway, so it does not count
+                if ((things[i].def == _thingDef || things[i].def == _thingDef!.installBlueprintDef) &&
+                    !(blueprint.IsMove && blueprint.SourceBlueprintsIn(CellRect.SingleCell(cell)).Contains(things[i])))
+                {
+                    return AlreadyThere();
+                }
+            }
+
+            return GenConstruct.CanPlaceBlueprintAt(_thingDef, cell, PlacingRotation, Find.CurrentMap, false, null, null).Accepted ||
+                   CanPlaceOverSourceBlueprints(cell)
+                ? PlacementReport.CanPlace
+                : PlacementReport.CanNotPlace;
+        }
+
         // if the designator's check passes, we can safely assume it's OK to build here
-        if (Designator.CanDesignateCell(cell).Accepted)
+        if (Designator.CanDesignateCell(cell).Accepted || CanPlaceOverSourceBlueprints(cell))
         {
             return PlacementReport.CanPlace;
         }
@@ -176,10 +206,7 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
             cellDefs.Contains(BuildableDef.blueprintDef) ||
             cellDefs.Contains(BuildableDef.frameDef))
         {
-            // What is there is about to be moved away by the same move, so it's not what this part needs.
-            return blueprint.IsMove && blueprint.IsMoveSource(cell)
-                ? PlacementReport.CanNotPlace
-                : PlacementReport.AlreadyPlaced;
+            return AlreadyThere();
         }
 
         // a wall-mounted thing (wall lamp, wall dresser, ...) can't be placed until its wall exists. If the
@@ -191,6 +218,44 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
 
         // finally, default to returning false.
         return PlacementReport.CanNotPlace;
+    }
+
+    // A copy is fine with the thing already being there (grey). A move has to put its thing somewhere new, so an
+    // occupied spot is simply blocked (red).
+    private PlacementReport AlreadyThere() =>
+        blueprint.IsMove ? PlacementReport.CanNotPlace : PlacementReport.AlreadyPlaced;
+
+    // A move replaces the blueprints it picks up, so that a blueprint can be moved just one cell over: they do not
+    // block the place where the move is put down, however much it overlaps them.
+    private bool CanPlaceOverSourceBlueprints(IntVec3 cell)
+    {
+        if (!blueprint.IsMove)
+        {
+            return false;
+        }
+
+        var size = _thingDef?.Size ?? IntVec2.One;
+        var map = Find.CurrentMap;
+
+        // Vanilla also refuses to cover the interaction cell of a neighbour (one cell around the footprint), and
+        // to put a thing on its own interaction cell, when what is in the way is such a blueprint.
+        var footprint = GenAdj.OccupiedRect(cell, PlacingRotation, size);
+        var candidates = new HashSet<Thing>(blueprint.SourceBlueprintsIn(footprint.ExpandedBy(1)));
+        if (_thingDef is { hasInteractionCell: true })
+        {
+            candidates.UnionWith(blueprint.SourceBlueprintsIn(CellRect.SingleCell(
+                ThingUtility.InteractionCellWhenAt(_thingDef, cell, PlacingRotation, map))));
+        }
+
+        foreach (var source in candidates)
+        {
+            if (GenConstruct.CanPlaceBlueprintAt(BuildableDef, cell, PlacingRotation, map, false, source, null, _stuff).Accepted)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Things that hang on a wall: vanilla wall lamps, and modded wall furniture, which all use a
@@ -303,6 +368,13 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
             return;
         }
 
+        if (!Buildable)
+        {
+            Blueprint_InstallGhost.Place(_thingDef!, origin + Position, PlacingRotation, Find.CurrentMap);
+            RemoveOriginal();
+            return;
+        }
+
         Designator.DesignateSingleCell(origin + Position);
         RemoveOriginal();
     }
@@ -325,33 +397,25 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
                 }
             }
         }
-
-        if (removeFloorAt is { } floorCell)
-        {
-            var removeFloor = new Designator_RemoveFloor();
-            if (removeFloor.CanDesignateCell(floorCell).Accepted)
-            {
-                removeFloor.DesignateSingleCell(floorCell);
-            }
-        }
     }
 
     private PlacementReport CanReinstall(IntVec3 origin, IntVec3 cell)
     {
         var map = Find.CurrentMap;
-        if (reinstall is not { Spawned: true } building || building.Map != map)
+        if (reinstall is not { Spawned: true } thing || thing.Map != map)
         {
             return PlacementReport.CanNotPlace;
         }
 
         var rotation = PlacingRotation;
-        if (building.Position == cell && building.Rotation == rotation)
+        if (thing is Building && thing.Position == cell && thing.Rotation == rotation)
         {
             return PlacementReport.AlreadyPlaced;
         }
 
-        // the building itself is ignored, so that it can be moved to a spot overlapping its current one
-        var report = GenConstruct.CanPlaceBlueprintAt(building.def, cell, rotation, map, false, building, building);
+        // the thing itself is ignored, so that it can be moved to a spot overlapping its current one
+        var inner = thing.GetInnerIfMinified();
+        var report = GenConstruct.CanPlaceBlueprintAt(inner.def, cell, rotation, map, false, thing, inner);
         if (report.Accepted)
         {
             return PlacementReport.CanPlace;
@@ -366,14 +430,23 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
     // the same as vanilla's Designator_Install: replace a previous reinstall order, then place the new one
     private void Reinstall(IntVec3 cell)
     {
-        var building = reinstall!;
-        var map = building.Map;
+        var thing = reinstall!;
+        var def = thing.GetInnerIfMinified().def;
+        var map = thing.Map;
         var rotation = PlacingRotation;
 
-        InstallBlueprintUtility.CancelBlueprintsFor(building);
-        GenSpawn.WipeExistingThings(cell, rotation, building.def.installBlueprintDef, map, DestroyMode.Deconstruct);
-        GenConstruct.PlaceBlueprintForReinstall(building, cell, map, rotation, Faction.OfPlayer);
-        FleckMaker.ThrowMetaPuffs(GenAdj.OccupiedRect(cell, rotation, building.def.Size), map);
+        InstallBlueprintUtility.CancelBlueprintsFor(thing);
+        GenSpawn.WipeExistingThings(cell, rotation, def.installBlueprintDef, map, DestroyMode.Deconstruct);
+        if (thing is MinifiedThing mini)
+        {
+            GenConstruct.PlaceBlueprintForInstall(mini, cell, map, rotation, Faction.OfPlayer);
+        }
+        else
+        {
+            GenConstruct.PlaceBlueprintForReinstall((Building)thing, cell, map, rotation, Faction.OfPlayer);
+        }
+
+        FleckMaker.ThrowMetaPuffs(GenAdj.OccupiedRect(cell, rotation, def.Size), map);
     }
 
     public void DrawGhost(IntVec3 origin)

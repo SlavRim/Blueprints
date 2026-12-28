@@ -12,9 +12,14 @@ public class Command_MoveSelected : Command
         tutorTag = "Blueprint";
     }
 
-    // Vanilla offers reinstalling a single building already.
-    public override bool Visible =>
+    // Vanilla offers reinstalling a single building already, and a single blueprint has Command_MoveBlueprint.
+    public override bool Visible => IsShown;
+
+    public static bool IsShown =>
         Find.Selector.SelectedObjects.OfType<Thing>().Count(thing => thing.IsValidBlueprintThing()) > 1;
+
+    // see Command_MoveBlueprint.GroupsWith
+    public override bool GroupsWith(Gizmo other) => other is not Command_MoveBlueprint && base.GroupsWith(other);
 
     public override void ProcessInput(Event ev)
     {

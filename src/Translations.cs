@@ -38,7 +38,11 @@ public static class Translations
 
     // Move command
     public static TaggedString Move => "Fluffy.Blueprints.Move".Translate();
+    public static TaggedString MoveBlueprintHelp => "Fluffy.Blueprints.MoveBlueprintHelp".Translate();
     public static TaggedString MoveHelp => "Fluffy.Blueprints.MoveHelp".Translate();
+
+    // Right-click on copy and move: take the floors along
+    public static TaggedString FloorsOn => "Fluffy.Blueprints.FloorsOn".Translate();
 
     // Architect tab: copy and move an area
     public static TaggedString CopyAreaHelp => "Fluffy.Blueprints.CopyAreaHelp".Translate();

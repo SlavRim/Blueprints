@@ -30,9 +30,10 @@
   <Fluffy.Blueprints.CreateFromSelection>設計図を作製</Fluffy.Blueprints.CreateFromSelection>
   <Fluffy.Blueprints.CopyHelp>現在選択されている建築物から一時的な設計図を作成します。\n\n右クリック：現在選択されている建物から保存される設計図を作成します。</Fluffy.Blueprints.CopyHelp>
   <Fluffy.Blueprints.Move>移動</Fluffy.Blueprints.Move>
-  <Fluffy.Blueprints.MoveHelp>選択した物とその下の床を持ち上げて別の場所に置きます。再設置できる建築物は再設置され、梱包できないもの（主に壁や床）は新しい場所に建て直し、元の場所では撤去されます。</Fluffy.Blueprints.MoveHelp>
+  <Fluffy.Blueprints.MoveBlueprintHelp>まだ着工していないこの設計図を持ち上げて、別の場所に置きます。</Fluffy.Blueprints.MoveBlueprintHelp>
+  <Fluffy.Blueprints.MoveHelp>選択した物を持ち上げて別の場所に置きます。再設置できる建築物は再設置され、梱包できないもの（主に壁）は新しい場所に建て直し、元の場所では撤去されます。右クリック：床も一緒に移動します。床は新しい場所にだけ作られ、元の床はそのまま残ります。</Fluffy.Blueprints.MoveHelp>
   <Fluffy.Blueprints.CopyAreaHelp>範囲をドラッグして、その中のすべてをコピーします。その後、コピーを別の場所に置きます。</Fluffy.Blueprints.CopyAreaHelp>
-  <Fluffy.Blueprints.MoveAreaHelp>範囲をドラッグして持ち上げ、別の場所に置きます。再設置できる建築物は再設置され、梱包できないもの（主に壁や床）は新しい場所に建て直し、元の場所では撤去されます。</Fluffy.Blueprints.MoveAreaHelp>
+  <Fluffy.Blueprints.MoveAreaHelp>範囲をドラッグして持ち上げ、別の場所に置きます。再設置できる建築物は再設置され、梱包できないもの（主に壁）は新しい場所に建て直し、元の場所では撤去されます。右クリック：床も一緒に移動します。床は新しい場所にだけ作られ、元の床はそのまま残ります。</Fluffy.Blueprints.MoveAreaHelp>
   <Fluffy.Blueprints.SelectWhole>設計図全体を選択</Fluffy.Blueprints.SelectWhole>
   <Fluffy.Blueprints.SelectWholeHelp>選択したものと一緒に配置されたすべての部分（設計図と骨組み）を選択します。</Fluffy.Blueprints.SelectWholeHelp>
   <Fluffy.Blueprints.RemoveWhole>設計図全体を削除</Fluffy.Blueprints.RemoveWhole>
@@ -41,5 +42,6 @@
   <!-- Options -->
   <Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
   <Fluffy.Blueprints.CopyKey>コピーのキー設定</Fluffy.Blueprints.CopyKey>
+  <Fluffy.Blueprints.FloorsOn>床を含む</Fluffy.Blueprints.FloorsOn>
 
 </LanguageData>

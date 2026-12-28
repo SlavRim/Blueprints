@@ -51,6 +51,24 @@ public class Designator_CreateBlueprint : Designator
         }
     }
 
+    // whether the area being dragged takes the floors along: only when started from the "With floors" menu entry
+    protected bool WithFloors { get; private set; }
+
+    private bool _floorsNext;
+
+    protected FloatMenuOption WithFloorsOption() => FloorsOption.With(() =>
+    {
+        _floorsNext = true;
+        Find.DesignatorManager.Select(this);
+    });
+
+    public override void Selected()
+    {
+        base.Selected();
+        WithFloors = _floorsNext;
+        _floorsNext = false;
+    }
+
     public override AcceptanceReport CanDesignateCell(IntVec3 loc)
     {
         var things = loc.GetThingList(Map);

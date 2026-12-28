@@ -33,7 +33,7 @@ public class Blueprint : IExposable, IRenameable
     {
         foreach (var item in contents)
         {
-            if (item.reinstall?.Position == cell || item.removeSource?.Position == cell || item.removeFloorAt == cell)
+            if ((item.reinstall is Building && item.reinstall.Position == cell) || item.removeSource?.Position == cell)
             {
                 return true;
             }
@@ -41,6 +41,59 @@ public class Blueprint : IExposable, IRenameable
 
         return false;
     }
+
+    // the blueprints that this move picks up, by the cells they cover: they are replaced once the move is placed
+    private Dictionary<IntVec3, List<Thing>>? _sourceBlueprints;
+
+    private void AddSourceBlueprint(IntVec3 cell, Thing source)
+    {
+        if (!_sourceBlueprints!.TryGetValue(cell, out var list))
+        {
+            _sourceBlueprints[cell] = list = [];
+        }
+
+        list.Add(source);
+    }
+
+    // those among them that are still there and cover (or keep free) any of the cells
+    internal IEnumerable<Thing> SourceBlueprintsIn(CellRect rect)
+    {
+        if (_sourceBlueprints is null)
+        {
+            _sourceBlueprints = [];
+            foreach (var item in contents)
+            {
+                if (item.removeSource is RimWorld.Blueprint source)
+                {
+                    foreach (var cell in source.OccupiedRect())
+                    {
+                        AddSourceBlueprint(cell, source);
+                    }
+
+                    // the cells it keeps free count too: vanilla does not let anything be placed on them
+                    if (source.def.entityDefToBuild is ThingDef { hasInteractionCell: true } thingDef && source.Map is not null)
+                    {
+                        AddSourceBlueprint(ThingUtility.InteractionCellWhenAt(thingDef, source.Position, source.Rotation, source.Map), source);
+                    }
+                }
+            }
+        }
+
+        foreach (var cell in rect)
+        {
+            if (_sourceBlueprints.TryGetValue(cell, out var list))
+            {
+                foreach (var source in list)
+                {
+                    if (source.Spawned)
+                    {
+                        yield return source;
+                    }
+                }
+            }
+        }
+    }
+
     public bool exported;
     public string name;
 
@@ -193,7 +246,7 @@ public class Blueprint : IExposable, IRenameable
 
     public static bool CouldBeValidBlueprintName(string name) => ValidNameRegex.IsMatch(name);
 
-    public static void Create(IEnumerable<IntVec3>? cells, Map map, bool temporary = false, bool move = false)
+    public static void Create(IEnumerable<IntVec3>? cells, Map map, bool temporary = false, bool move = false, bool withFloors = true)
     {
         // a move is always a one-off
         temporary |= move;
@@ -213,8 +266,17 @@ public class Blueprint : IExposable, IRenameable
 
         // get list of creatable terrains
         var terrains = new List<Pair<TerrainDef, IntVec3>>();
-        terrains.AddRange(cells.Select(cell => new Pair<TerrainDef, IntVec3>(cell.GetTerrain(map), cell))
-            .Where(p => p.First.IsValidBlueprintTerrain()));
+        if (withFloors)
+        {
+            terrains.AddRange(cells.Select(cell => new Pair<TerrainDef, IntVec3>(cell.GetTerrain(map), cell))
+                .Where(p => p.First.IsValidBlueprintTerrain()));
+        }
+
+        if (things.Count == 0 && terrains.Count == 0)
+        {
+            Messages.Message(Translations.CannotCreateBlueprintNothingSelected, MessageTypeDefOf.RejectInput);
+            return;
+        }
 
         // get edges of blueprint area
         // (might be bigger than selected region, but never smaller).
@@ -240,7 +302,7 @@ public class Blueprint : IExposable, IRenameable
 
         foreach (var terrain in terrains)
         {
-            buildables.Add(NewInfo(terrain.First, terrain.Second, origin, move));
+            buildables.Add(NewInfo(terrain.First, terrain.Second, origin));
         }
 
         // try to get a decent default name: get rooms for occupied cells, then see if there is only one type.
@@ -281,7 +343,7 @@ public class Blueprint : IExposable, IRenameable
     }
 
     // Select a temporary blueprint of the given things (and the floors under them), to move them elsewhere.
-    public static void CreateMove(IEnumerable<Thing> things)
+    public static void CreateMove(IEnumerable<Thing> things, bool withFloors = false)
     {
         var valid = things.Where(thing => thing.IsValidBlueprintThing()).Distinct().ToList();
         if (valid.Count == 0)
@@ -290,7 +352,7 @@ public class Blueprint : IExposable, IRenameable
             return;
         }
 
-        Create(valid, true, true);
+        Create(valid, true, true, withFloors);
     }
 
     private static BuildableInfo NewInfo(Thing thing, IntVec3 origin, bool move)
@@ -298,9 +360,14 @@ public class Blueprint : IExposable, IRenameable
         var info = new BuildableInfo(thing, origin);
         if (move)
         {
-            if (thing.IsReinstallable())
+            if (thing is Blueprint_Install install && !(install is Blueprint_InstallGhost { IsPlaceholder: true }))
             {
-                info.reinstall = (Building)thing;
+                // an install blueprint is moved by installing the same thing somewhere else
+                info.reinstall = install.MiniToInstallOrBuildingToReinstall;
+            }
+            else if (thing.IsReinstallable())
+            {
+                info.reinstall = thing;
             }
             else
             {
@@ -311,18 +378,10 @@ public class Blueprint : IExposable, IRenameable
         return info;
     }
 
-    private static BuildableInfo NewInfo(TerrainDef terrain, IntVec3 cell, IntVec3 origin, bool move)
-    {
-        var info = new BuildableInfo(terrain, cell, origin);
-        if (move)
-        {
-            info.removeFloorAt = cell;
-        }
+    // a moved floor stays where it is: only the new place gets a blueprint
+    private static BuildableInfo NewInfo(TerrainDef terrain, IntVec3 cell, IntVec3 origin) => new(terrain, cell, origin);
 
-        return info;
-    }
-
-    public static void Create(IEnumerable<Thing> things, bool temporary = false, bool move = false)
+    public static void Create(IEnumerable<Thing> things, bool temporary = false, bool move = false, bool withFloors = true)
     {
         things = [.. things];
 
@@ -348,13 +407,26 @@ public class Blueprint : IExposable, IRenameable
             buildables.Add(NewInfo(thing, origin, move));
         }
 
-        // the floors in that area come along
+        // the floors in that area come along: the ones still to be built (blueprints and frames) as well as the built ones
         var map = things.First().Map ?? Find.CurrentMap;
-        foreach (var cell in CellRect.FromLimits(left, bottom, right, top))
+        foreach (var cell in withFloors ? CellRect.FromLimits(left, bottom, right, top) : CellRect.Empty)
         {
+            if (!cell.InBounds(map))
+            {
+                continue;
+            }
+
+            foreach (var thing in cell.GetThingList(map))
+            {
+                if (thing.def.entityDefToBuild is TerrainDef && thing.IsValidBlueprintThing() && !things.Contains(thing))
+                {
+                    buildables.Add(NewInfo(thing, origin, move));
+                }
+            }
+
             if (cell.InBounds(map) && cell.GetTerrain(map) is { } terrain && terrain.IsValidBlueprintTerrain())
             {
-                buildables.Add(NewInfo(terrain, cell, origin, move));
+                buildables.Add(NewInfo(terrain, cell, origin));
             }
         }
 
@@ -381,7 +453,7 @@ public class Blueprint : IExposable, IRenameable
         foreach (var item in AvailableContents)
         {
             // reinstalling is free
-            if (item.reinstall is not null)
+            if (item.reinstall is not null || !item.Buildable)
             {
                 continue;
             }
