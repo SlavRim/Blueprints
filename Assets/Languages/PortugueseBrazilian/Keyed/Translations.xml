@@ -34,6 +34,10 @@
 	<Fluffy.Blueprints.SelectWholeHelp>Seleciona todas as partes (projetos e estruturas) colocadas junto com a selecionada.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Remover projeto inteiro</Fluffy.Blueprints.RemoveWhole>
 	<Fluffy.Blueprints.RemoveWholeHelp>Cancela todas as partes (projetos e estruturas) colocadas junto com a selecionada. Os materiais já entregues às estruturas são largados no chão.</Fluffy.Blueprints.RemoveWholeHelp>
+	<Fluffy.Blueprints.ChangeMaterial>Alterar material</Fluffy.Blueprints.ChangeMaterial>
+	<Fluffy.Blueprints.ChangeMaterialHelp>Altera o material dos projetos selecionados. As estruturas que já estão sendo construídas e os projetos que não podem ser feitos com o material escolhido ficam como estão.</Fluffy.Blueprints.ChangeMaterialHelp>
+	<Fluffy.Blueprints.ChangeMaterialAll>Alterar material de todos</Fluffy.Blueprints.ChangeMaterialAll>
+	<Fluffy.Blueprints.ChangeMaterialAllHelp>Altera o material dos projetos selecionados e de todos os outros projetos do mesmo tipo colocados junto com eles: todas as paredes, todas as cadeiras e assim por diante. As estruturas que já estão sendo construídas e os projetos que não podem ser feitos com o material escolhido ficam como estão.</Fluffy.Blueprints.ChangeMaterialAllHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Atalho de cópia</Fluffy.Blueprints.CopyKey>
 	<Fluffy.Blueprints.FloorsOn>Com pisos</Fluffy.Blueprints.FloorsOn>

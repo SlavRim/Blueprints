@@ -34,6 +34,10 @@
 	<Fluffy.Blueprints.SelectWholeHelp>Sélectionne toutes les parties (plans et structures) placées en même temps que celle sélectionnée.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Supprimer le plan entier</Fluffy.Blueprints.RemoveWhole>
 	<Fluffy.Blueprints.RemoveWholeHelp>Annule toutes les parties (plans et structures) placées en même temps que celle sélectionnée. Les matériaux déjà livrés aux structures sont déposés au sol.</Fluffy.Blueprints.RemoveWholeHelp>
+	<Fluffy.Blueprints.ChangeMaterial>Changer de matériau</Fluffy.Blueprints.ChangeMaterial>
+	<Fluffy.Blueprints.ChangeMaterialHelp>Change le matériau des plans sélectionnés. Les structures déjà en cours de construction et les plans qui ne peuvent pas être faits avec le matériau choisi restent inchangés.</Fluffy.Blueprints.ChangeMaterialHelp>
+	<Fluffy.Blueprints.ChangeMaterialAll>Changer le matériau de tous</Fluffy.Blueprints.ChangeMaterialAll>
+	<Fluffy.Blueprints.ChangeMaterialAllHelp>Change le matériau des plans sélectionnés et de tous les autres plans du même type placés en même temps qu’eux : tous les murs, toutes les chaises, etc. Les structures déjà en cours de construction et les plans qui ne peuvent pas être faits avec le matériau choisi restent inchangés.</Fluffy.Blueprints.ChangeMaterialAllHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Raccourci de copie</Fluffy.Blueprints.CopyKey>
 	<Fluffy.Blueprints.FloorsOn>Avec les sols</Fluffy.Blueprints.FloorsOn>

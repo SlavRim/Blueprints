@@ -54,6 +54,12 @@ public static class Translations
     public static TaggedString RemoveWhole => "Fluffy.Blueprints.RemoveWhole".Translate();
     public static TaggedString RemoveWholeHelp => "Fluffy.Blueprints.RemoveWholeHelp".Translate();
 
+    // Change material commands
+    public static TaggedString ChangeMaterial => "Fluffy.Blueprints.ChangeMaterial".Translate();
+    public static TaggedString ChangeMaterialHelp => "Fluffy.Blueprints.ChangeMaterialHelp".Translate();
+    public static TaggedString ChangeMaterialAll => "Fluffy.Blueprints.ChangeMaterialAll".Translate();
+    public static TaggedString ChangeMaterialAllHelp => "Fluffy.Blueprints.ChangeMaterialAllHelp".Translate();
+
     // Blueprint designator
     public static TaggedString Rename => "Fluffy.Blueprints.Rename".Translate();
     public static TaggedString Remove => "Fluffy.Blueprints.Remove".Translate();
@@ -75,6 +81,7 @@ public static class Translations
     // Vanilla keys, translated by the game itself
     public static TaggedString UnchosenStuff => "UnchosenStuff".Translate();
     public static TaggedString MustPlaceOnWall => "MustPlaceOnWall".Translate();
+    public static TaggedString NoStuffsToBuildWith => nameof(NoStuffsToBuildWith).Translate();
 
     public static TaggedString ProblemSavingFile(NamedArgument error) => "ProblemSavingFile".Translate(error);
 }

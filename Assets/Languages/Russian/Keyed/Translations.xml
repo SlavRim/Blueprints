@@ -39,6 +39,10 @@
 	<Fluffy.Blueprints.SelectWholeHelp>Выбирает все части (чертежи и каркасы), размещённые вместе с выбранной.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Удалить весь проект</Fluffy.Blueprints.RemoveWhole>
 	<Fluffy.Blueprints.RemoveWholeHelp>Отменяет все части (чертежи и каркасы), размещённые вместе с выбранной. Уже доставленные к каркасам материалы выпадут на землю.</Fluffy.Blueprints.RemoveWholeHelp>
+	<Fluffy.Blueprints.ChangeMaterial>Изменить материал</Fluffy.Blueprints.ChangeMaterial>
+	<Fluffy.Blueprints.ChangeMaterialHelp>Меняет материал выбранных чертежей. Каркасы, которые уже строятся, и чертежи, которые нельзя построить из выбранного материала, остаются без изменений.</Fluffy.Blueprints.ChangeMaterialHelp>
+	<Fluffy.Blueprints.ChangeMaterialAll>Изменить материал всех</Fluffy.Blueprints.ChangeMaterialAll>
+	<Fluffy.Blueprints.ChangeMaterialAllHelp>Меняет материал выбранных чертежей и всех остальных чертежей того же типа, размещённых вместе с ними: всех стен, всех стульев и так далее. Каркасы, которые уже строятся, и чертежи, которые нельзя построить из выбранного материала, остаются без изменений.</Fluffy.Blueprints.ChangeMaterialAllHelp>
 
 	<!-- Options (не переводятся) -->
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>

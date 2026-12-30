@@ -38,6 +38,10 @@
 	<Fluffy.Blueprints.SelectWholeHelp>Select every part (blueprints and frames) that was placed together with the selected one.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Remove whole blueprint</Fluffy.Blueprints.RemoveWhole>
 	<Fluffy.Blueprints.RemoveWholeHelp>Cancel every part (blueprints and frames) that was placed together with the selected one. Materials already delivered to frames are dropped.</Fluffy.Blueprints.RemoveWholeHelp>
+	<Fluffy.Blueprints.ChangeMaterial>Change material</Fluffy.Blueprints.ChangeMaterial>
+	<Fluffy.Blueprints.ChangeMaterialHelp>Change the material of the selected blueprints. Frames, which are already being built, and blueprints that can't be made from the chosen material are left alone.</Fluffy.Blueprints.ChangeMaterialHelp>
+	<Fluffy.Blueprints.ChangeMaterialAll>Change material of all</Fluffy.Blueprints.ChangeMaterialAll>
+	<Fluffy.Blueprints.ChangeMaterialAllHelp>Change the material of the selected blueprints and of every other blueprint of the same kind that was placed together with them: all the walls, all the chairs, and so on. Frames, which are already being built, and blueprints that can't be made from the chosen material are left alone.</Fluffy.Blueprints.ChangeMaterialAllHelp>
 
 	<!-- Options -->
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>

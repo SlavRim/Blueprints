@@ -34,6 +34,10 @@
 	<Fluffy.Blueprints.SelectWholeHelp>Wählt alle Teile (Baupläne und Rohbauten) aus, die zusammen mit dem ausgewählten platziert wurden.</Fluffy.Blueprints.SelectWholeHelp>
 	<Fluffy.Blueprints.RemoveWhole>Ganze Blaupause entfernen</Fluffy.Blueprints.RemoveWhole>
 	<Fluffy.Blueprints.RemoveWholeHelp>Bricht alle Teile (Baupläne und Rohbauten) ab, die zusammen mit dem ausgewählten platziert wurden. Bereits gelieferte Materialien werden fallen gelassen.</Fluffy.Blueprints.RemoveWholeHelp>
+	<Fluffy.Blueprints.ChangeMaterial>Material ändern</Fluffy.Blueprints.ChangeMaterial>
+	<Fluffy.Blueprints.ChangeMaterialHelp>Ändert das Material der ausgewählten Baupläne. Rohbauten, die schon gebaut werden, und Baupläne, die nicht aus dem gewählten Material gebaut werden können, bleiben unverändert.</Fluffy.Blueprints.ChangeMaterialHelp>
+	<Fluffy.Blueprints.ChangeMaterialAll>Material aller ändern</Fluffy.Blueprints.ChangeMaterialAll>
+	<Fluffy.Blueprints.ChangeMaterialAllHelp>Ändert das Material der ausgewählten Baupläne und aller anderen Baupläne derselben Art, die zusammen mit ihnen platziert wurden: alle Wände, alle Stühle und so weiter. Rohbauten, die schon gebaut werden, und Baupläne, die nicht aus dem gewählten Material gebaut werden können, bleiben unverändert.</Fluffy.Blueprints.ChangeMaterialAllHelp>
 	<Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
 	<Fluffy.Blueprints.CopyKey>Tastenbelegung zum Kopieren</Fluffy.Blueprints.CopyKey>
 	<Fluffy.Blueprints.FloorsOn>Mit Böden</Fluffy.Blueprints.FloorsOn>

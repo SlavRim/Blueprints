@@ -60,6 +60,14 @@ Once a blueprint is placed, select any part of it (a build ghost or a frame) to 
 
 <i>NOTE: Only placements made with this version are remembered. Placements made in planning mode or god mode, or that left only one part behind, have nothing to track.</i>
 
+<b>Change the material of a placed blueprint</b>
+
+Select any blueprint that has not been started yet, however it was placed (with this mod or with vanilla), and click <b>Change material</b> to pick another material for it. This works with several selected blueprints at once, walls and chairs for example: whatever can be made from the chosen material is changed, and the rest is left alone. The menu lists the materials vanilla offers when you place a blueprint. Floors have no material of their own, so for them the menu lists the other floors of the same architect category instead (wood floor, stone tile, carpet and so on), and the floor blueprint is swapped for one of the chosen floor. Floors are grouped to keep the menu short: first by the material they are made from (granite, steel, cloth and so on), then by the architect dropdown they belong to, which for mods with many floors, like Flooring Floors, means the shape or pattern. Pick the material and then the variant from the submenu that opens.
+
+• <b>Change material of all</b> appears for blueprints placed with this mod. It also covers every other blueprint of the same kind that was placed together with the selected ones: select one wall to change all the walls of that placement, one chair to change all its chairs.
+
+<i>NOTE: Frames (parts that are already being built) keep the material they were started with.</i>
+
 <b>Rename, import & export blueprints</b>
 
 Once you've created a blueprint, you can right click the blueprint button to rename, remove or export the blueprint. Exported blueprints will be saved in the same location as RimWorlds save games and config files, in a directory called "Blueprints". If a blueprint has been exported, an option to remove and delete the exported blueprint will also appear. You can import previously exported blueprints by right clicking the 'Create' button, and selecting the blueprint from the list of available blueprints.

@@ -34,6 +34,10 @@
   <Fluffy.Blueprints.SelectWholeHelp>選取與所選部分一起放置的所有部分（藍圖和框架）。</Fluffy.Blueprints.SelectWholeHelp>
   <Fluffy.Blueprints.RemoveWhole>移除整個藍圖</Fluffy.Blueprints.RemoveWhole>
   <Fluffy.Blueprints.RemoveWholeHelp>取消與所選部分一起放置的所有部分（藍圖和框架）。已運到框架的材料會被丟下。</Fluffy.Blueprints.RemoveWholeHelp>
+  <Fluffy.Blueprints.ChangeMaterial>變更材料</Fluffy.Blueprints.ChangeMaterial>
+  <Fluffy.Blueprints.ChangeMaterialHelp>變更所選藍圖的材料。已經在建造的框架，以及無法用所選材料建造的藍圖不會被更動。</Fluffy.Blueprints.ChangeMaterialHelp>
+  <Fluffy.Blueprints.ChangeMaterialAll>變更同類藍圖材料</Fluffy.Blueprints.ChangeMaterialAll>
+  <Fluffy.Blueprints.ChangeMaterialAllHelp>變更所選藍圖，以及與它們一起放置的所有同類藍圖（所有牆、所有椅子等）的材料。已經在建造的框架，以及無法用所選材料建造的藍圖不會被更動。</Fluffy.Blueprints.ChangeMaterialAllHelp>
   <Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
   <Fluffy.Blueprints.CopyKey>複製快捷鍵</Fluffy.Blueprints.CopyKey>
   <Fluffy.Blueprints.FloorsOn>包含地板</Fluffy.Blueprints.FloorsOn>

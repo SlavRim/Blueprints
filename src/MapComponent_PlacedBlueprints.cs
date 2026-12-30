@@ -72,6 +72,17 @@ public class MapComponent_PlacedBlueprints(Map map) : MapComponent(map)
         return _index.TryGetValue((thing.Position, thing.def.entityDefToBuild), out var placement) ? placement : null;
     }
 
+    // a ghost was swapped for one of another type in the same cell (a floor got another kind of floor)
+    public void ReplaceDef(IntVec3 cell, BuildableDef oldDef, BuildableDef newDef)
+    {
+        _index ??= BuildIndex();
+        if (!_index.TryGetValue((cell, oldDef), out var placement))
+            return;
+
+        placement.parts.Find(part => part.cell == cell && part.def == oldDef)?.SetDef(newDef);
+        _index = null;
+    }
+
     // every ghost of the placement still on the map
     public IEnumerable<Thing> GhostsOf(PlacedBlueprint placement)
     {
@@ -203,6 +214,12 @@ public class PlacedBlueprint : IExposable
             Scribe_Values.Look(ref cell, "cell");
             Scribe_Defs.Look(ref _thingDef, "thingDef");
             Scribe_Defs.Look(ref _terrainDef, "terrainDef");
+        }
+
+        public void SetDef(BuildableDef def)
+        {
+            _thingDef = def as ThingDef;
+            _terrainDef = def as TerrainDef;
         }
     }
 }

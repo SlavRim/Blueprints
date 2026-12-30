@@ -34,6 +34,8 @@ public class Patch_InspectGizmoGrid_DrawInspectGizmoGridFor
         gizmos.Add(new Command_CreateBlueprintCopyFromSelected());
         gizmos.Add(new Command_MoveSelected());
         gizmos.Add(new Command_SelectPlacedBlueprint());
+        gizmos.Add(new Command_ChangeMaterial(MaterialChange.Scope.Selected));
+        gizmos.Add(new Command_ChangeMaterial(MaterialChange.Scope.SameTypes));
     }
 
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> _instructions)

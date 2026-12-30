@@ -12,6 +12,12 @@ public static class Extensions
     public static bool IsMovableBlueprint(this Thing thing) =>
         thing is Blueprint_Build or Blueprint_Install && thing.Spawned && thing.Faction == Faction.OfPlayer;
 
+    // a blueprint that is not being built yet and is made from a material (walls, furniture) or is a floor, which
+    // gets another kind of floor instead
+    public static bool CanChangeMaterial(this Thing thing) =>
+        thing is Blueprint_Build { Spawned: true } blueprint && blueprint.Faction == Faction.OfPlayer &&
+        blueprint.def.entityDefToBuild is ThingDef { MadeFromStuff: true } or TerrainDef { BuildableByPlayer: true };
+
     public static bool IsValidBlueprintThing(this Thing thing) => thing switch
     {
         RimWorld.Blueprint blueprint => (blueprint.def.entityDefToBuild.designationCategory is not null || blueprint is Blueprint_Install) &&

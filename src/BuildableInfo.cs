@@ -227,35 +227,59 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
 
     // A move replaces the blueprints it picks up, so that a blueprint can be moved just one cell over: they do not
     // block the place where the move is put down, however much it overlaps them.
-    private bool CanPlaceOverSourceBlueprints(IntVec3 cell)
+    private bool CanPlaceOverSourceBlueprints(IntVec3 cell) => CanPlaceOverSourceBlueprints(cell, BuildableDef, null, null);
+
+    private bool CanPlaceOverSourceBlueprints(IntVec3 cell, BuildableDef def, Thing? self, Thing? inner)
     {
         if (!blueprint.IsMove)
         {
             return false;
         }
 
-        var size = _thingDef?.Size ?? IntVec2.One;
+        var size = (def as ThingDef)?.Size ?? IntVec2.One;
         var map = Find.CurrentMap;
 
         // Vanilla also refuses to cover the interaction cell of a neighbour (one cell around the footprint), and
         // to put a thing on its own interaction cell, when what is in the way is such a blueprint.
         var footprint = GenAdj.OccupiedRect(cell, PlacingRotation, size);
         var candidates = new HashSet<Thing>(blueprint.SourceBlueprintsIn(footprint.ExpandedBy(1)));
-        if (_thingDef is { hasInteractionCell: true })
+        if (def is ThingDef { hasInteractionCell: true } thingDef)
         {
             candidates.UnionWith(blueprint.SourceBlueprintsIn(CellRect.SingleCell(
-                ThingUtility.InteractionCellWhenAt(_thingDef, cell, PlacingRotation, map))));
+                ThingUtility.InteractionCellWhenAt(thingDef, cell, PlacingRotation, map))));
         }
 
-        foreach (var source in candidates)
+        candidates.Remove(self!);
+        if (candidates.Count == 0)
         {
-            if (GenConstruct.CanPlaceBlueprintAt(BuildableDef, cell, PlacingRotation, map, false, source, null, _stuff).Accepted)
+            return false;
+        }
+
+        // Vanilla can only ignore one thing, so take every picked-up thing out of the thing grid while checking.
+        var removed = new List<(Thing Thing, IntVec3 Cell)>();
+        try
+        {
+            foreach (var source in candidates)
             {
-                return true;
+                foreach (var occupied in source.OccupiedRect())
+                {
+                    if (occupied.InBounds(map) && map.thingGrid.ThingsListAtFast(occupied).Contains(source))
+                    {
+                        map.thingGrid.DeregisterInCell(source, occupied);
+                        removed.Add((source, occupied));
+                    }
+                }
+            }
+
+            return GenConstruct.CanPlaceBlueprintAt(def, cell, PlacingRotation, map, false, self, inner, _stuff).Accepted;
+        }
+        finally
+        {
+            foreach (var (thing, occupied) in removed)
+            {
+                map.thingGrid.RegisterInCell(thing, occupied);
             }
         }
-
-        return false;
     }
 
     // Things that hang on a wall: vanilla wall lamps, and modded wall furniture, which all use a
@@ -417,6 +441,12 @@ public class BuildableInfo : IEquatable<BuildableInfo>, IExposable
         var inner = thing.GetInnerIfMinified();
         var report = GenConstruct.CanPlaceBlueprintAt(inner.def, cell, rotation, map, false, thing, inner);
         if (report.Accepted)
+        {
+            return PlacementReport.CanPlace;
+        }
+
+        // the other things that this move picks up are going away as well
+        if (CanPlaceOverSourceBlueprints(cell, inner.def, thing, inner))
         {
             return PlacementReport.CanPlace;
         }

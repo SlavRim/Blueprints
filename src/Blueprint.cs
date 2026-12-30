@@ -42,7 +42,8 @@ public class Blueprint : IExposable, IRenameable
         return false;
     }
 
-    // the blueprints that this move picks up, by the cells they cover: they are replaced once the move is placed
+    // the blueprints and buildings that this move picks up, by the cells they cover: they are replaced or gone
+    // once the move is placed, so they do not block it
     private Dictionary<IntVec3, List<Thing>>? _sourceBlueprints;
 
     private void AddSourceBlueprint(IntVec3 cell, Thing source)
@@ -63,18 +64,23 @@ public class Blueprint : IExposable, IRenameable
             _sourceBlueprints = [];
             foreach (var item in contents)
             {
-                if (item.removeSource is RimWorld.Blueprint source)
+                // what is picked up: blueprints, and also the buildings that are rebuilt or reinstalled elsewhere
+                var source = item.removeSource ?? (item.reinstall is Building { Spawned: true } building ? building : null);
+                if (source is null)
                 {
-                    foreach (var cell in source.OccupiedRect())
-                    {
-                        AddSourceBlueprint(cell, source);
-                    }
+                    continue;
+                }
 
-                    // the cells it keeps free count too: vanilla does not let anything be placed on them
-                    if (source.def.entityDefToBuild is ThingDef { hasInteractionCell: true } thingDef && source.Map is not null)
-                    {
-                        AddSourceBlueprint(ThingUtility.InteractionCellWhenAt(thingDef, source.Position, source.Rotation, source.Map), source);
-                    }
+                foreach (var cell in source.OccupiedRect())
+                {
+                    AddSourceBlueprint(cell, source);
+                }
+
+                // the cells it keeps free count too: vanilla does not let anything be placed on them
+                var built = source is RimWorld.Blueprint ? source.def.entityDefToBuild : source.def;
+                if (built is ThingDef { hasInteractionCell: true } thingDef && source.Map is not null)
+                {
+                    AddSourceBlueprint(ThingUtility.InteractionCellWhenAt(thingDef, source.Position, source.Rotation, source.Map), source);
                 }
             }
         }

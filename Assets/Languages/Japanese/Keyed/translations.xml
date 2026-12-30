@@ -38,6 +38,10 @@
   <Fluffy.Blueprints.SelectWholeHelp>選択したものと一緒に配置されたすべての部分（設計図と骨組み）を選択します。</Fluffy.Blueprints.SelectWholeHelp>
   <Fluffy.Blueprints.RemoveWhole>設計図全体を削除</Fluffy.Blueprints.RemoveWhole>
   <Fluffy.Blueprints.RemoveWholeHelp>選択したものと一緒に配置されたすべての部分（設計図と骨組み）を取り消します。骨組みに運ばれた資材はその場に落とされます。</Fluffy.Blueprints.RemoveWholeHelp>
+  <Fluffy.Blueprints.ChangeMaterial>材料を変更</Fluffy.Blueprints.ChangeMaterial>
+  <Fluffy.Blueprints.ChangeMaterialHelp>選択した設計図の材料を変更します。すでに建設中の骨組みと、選んだ材料では作れない設計図は変更されません。</Fluffy.Blueprints.ChangeMaterialHelp>
+  <Fluffy.Blueprints.ChangeMaterialAll>同種すべての材料を変更</Fluffy.Blueprints.ChangeMaterialAll>
+  <Fluffy.Blueprints.ChangeMaterialAllHelp>選択した設計図と、一緒に配置された同種の設計図（すべての壁、すべての椅子など）の材料を変更します。すでに建設中の骨組みと、選んだ材料では作れない設計図は変更されません。</Fluffy.Blueprints.ChangeMaterialAllHelp>
 
   <!-- Options -->
   <Fluffy.Blueprints>Blueprints</Fluffy.Blueprints>
