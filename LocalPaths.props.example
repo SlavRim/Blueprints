@@ -19,8 +19,6 @@
 		<!-- Add more installs as needed:
 		<GameDir Condition="'$(GameVersion)' == '1.6'">C:\Games\RimWorld 1.6\</GameDir>
 		<GameDir Condition="'$(GameVersion)' == '1.5'">C:\Games\RimWorld 1.5\</GameDir>
-		<GameDir Condition="'$(GameVersion)' == '1.4'">C:\Games\RimWorld 1.4\</GameDir>
-		<GameDir Condition="'$(GameVersion)' == '1.3'">C:\Games\RimWorld 1.3\</GameDir>
 		-->
 	</PropertyGroup>
 
